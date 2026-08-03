@@ -1,9 +1,43 @@
+// @ts-expect-error – ProfileCard is a JS component without type declarations
+import ProfileCard from '@root/components/ProfileCard'
 import { Icon } from '@iconify/react'
 import { motion, useTransform } from 'motion/react'
 import { useSectionProgress } from '../../hooks/useSectionProgress'
 import AutoSlider from '../ui/AutoSlider'
 import { useBio } from '../../hooks/useBio'
 import profileImg from '../../assets/andri_profile.png'
+
+interface BioStat {
+    _id?: string;
+    label: string;
+    value: string | number;
+}
+
+interface Thesis {
+    label: string;
+    title: string;
+    tags: string[];
+}
+
+interface Education {
+    institution: string;
+    major: string;
+    degree: string;
+    period: string;
+    location: string;
+    thesis?: Thesis;
+}
+
+interface Publication {
+    status: string;
+    title: string;
+    journal: string;
+    volume: string;
+    date: string;
+    doi: string;
+    authors: string[];
+    link: string;
+}
 
 export default function AboutBio() {
     const { ref, progress } = useSectionProgress()
@@ -13,9 +47,9 @@ export default function AboutBio() {
 
     const { data: bioData } = useBio();
     const bio = bioData || {};
-    const BIO_STATS = bio.stats || [];
-    const EDUCATION = bio.educations || [];
-    const PUBLICATIONS = bio.publications || [];
+    const BIO_STATS: BioStat[] = bio.stats || [];
+    const EDUCATION: Education[] = bio.educations || [];
+    const PUBLICATIONS: Publication[] = bio.publications || [];
 
     return (
         <motion.section
@@ -87,20 +121,46 @@ export default function AboutBio() {
                         </div>
                     </motion.div>
 
-                    {/* Right Column — Profile Image */}
+                    {/* Right Column — Profile Card */}
+                    <motion.div
+                        initial={{ x: 80, opacity: 0 }}
+                        animate={{ x: 0, opacity: 1 }}
+                        transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}
+                        className="lg:col-span-5 flex items-center justify-center w-full"
+                    >
+                        {/* Scale wrapper — shrinks card to fit column without changing card UI */}
+                        <div style={{
+                            transform: 'scale(0.78)',
+                            transformOrigin: 'top center',
+                            width: '100%',
+                            display: 'flex',
+                            justifyContent: 'center',
+                        }}>
+                            <ProfileCard
+                                name="Andrianto"
+                                title="Full-Stack Developer"
+                                avatarUrl={profileImg}
+                                showUserInfo={false}
+                                enableTilt={true}
+                                enableMobileTilt={false}
+                                behindGlowColor="rgba(16, 185, 129, 0.5)"
+                                behindGlowEnabled={true}
+                                innerGradient="linear-gradient(145deg, rgba(16, 185, 129, 0.2) 0%, rgba(4, 120, 87, 0.4) 100%)"
+                                iconUrl="/assets/code-pattern.svg"
+                            />
+                        </div>
+                    </motion.div>
+
+                    {/* Old Profile Image — kept for reference, commented out
                     <motion.div
                         initial={{ x: 80, opacity: 0 }}
                         animate={{ x: 0, opacity: 1 }}
                         transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}
                         className="lg:col-span-5 flex flex-col gap-8 w-full"
                     >
-                        {/* Profile Image wrapper */}
                         <div className="relative w-full">
-                            {/* Decorative background glow */}
                             <div className="absolute inset-0 bg-gradient-to-tr from-[var(--accent)]/15 to-violet-500/15 rounded-3xl blur-2xl transform scale-95 -z-10" />
-                            
                             <div className="relative group overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--bg)]/40 p-3 backdrop-blur-md shadow-2xl transition-all duration-500 hover:border-[var(--accent)]/50 hover:shadow-[var(--accent)]/10">
-                                {/* Photo aspect ratio */}
                                 <div className="relative overflow-hidden rounded-2xl aspect-[4/5] sm:aspect-[3/4] lg:aspect-[4/5] w-full max-w-[420px] mx-auto">
                                     <motion.img
                                         src={profileImg}
@@ -108,11 +168,8 @@ export default function AboutBio() {
                                         className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                                         loading="lazy"
                                     />
-                                    {/* Overlay gradient */}
                                     <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg)]/80 via-transparent to-transparent opacity-65 pointer-events-none" />
                                 </div>
-                                
-                                {/* Decorative badge overlay on the photo */}
                                 <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between bg-[var(--bg)]/70 backdrop-blur-md border border-[var(--border)] px-4 py-3 rounded-xl shadow-lg">
                                     <div className="flex items-center gap-2.5">
                                         <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -133,6 +190,7 @@ export default function AboutBio() {
                             </div>
                         </div>
                     </motion.div>
+                    */}
                 </div>
 
                 {/* Stats spanning full width in a single horizontal row */}
@@ -143,7 +201,7 @@ export default function AboutBio() {
                         transition={{ duration: 0.8, ease: 'easeOut', delay: 0.3 }}
                         className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 w-full"
                     >
-                        {BIO_STATS.map((stat: any) => (
+                        {BIO_STATS.map((stat: BioStat) => (
                             <div
                                 key={stat._id || stat.label}
                                 className="group rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-6 flex flex-col gap-1 hover:border-[var(--accent)]/40 hover:bg-[var(--accent-bg)] transition-all duration-300"
@@ -177,7 +235,7 @@ export default function AboutBio() {
                         </div>
                         {EDUCATION.length > 0 ? (
                             <AutoSlider interval={5000} showArrows={false}>
-                                {EDUCATION.map((edu: any, i: number) => (
+                                {EDUCATION.map((edu: Education, i: number) => (
                                     <div key={i} className="h-full rounded-2xl border border-[var(--border)] bg-[var(--bg)] overflow-hidden hover:border-[var(--accent)]/40 transition-colors duration-300">
                                         <div className="h-1 w-full bg-gradient-to-r from-[var(--accent)] to-violet-500" />
                                         <div className="p-6 flex flex-col gap-5">
@@ -245,7 +303,7 @@ export default function AboutBio() {
                         </div>
                         {PUBLICATIONS.length > 0 ? (
                             <AutoSlider interval={4500} showArrows={false}>
-                                {PUBLICATIONS.map((pub: any, i: number) => (
+                                {PUBLICATIONS.map((pub: Publication, i: number) => (
                                     <div key={i} className="h-full rounded-2xl border border-[var(--border)] bg-[var(--bg)] overflow-hidden hover:border-emerald-500/40 transition-colors duration-300">
                                         <div className="h-1 w-full bg-gradient-to-r from-emerald-500 to-cyan-500" />
                                         <div className="p-6 flex flex-col gap-4">

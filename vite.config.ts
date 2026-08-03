@@ -16,6 +16,8 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
+      // shadcn installs components to root-level @/ (outside src/)
+      '@root': path.resolve(__dirname, './@'),
     },
   },
 })

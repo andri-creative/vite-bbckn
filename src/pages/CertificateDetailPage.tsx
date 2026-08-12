@@ -86,7 +86,7 @@ export default function CertificateDetailPage({
 
           <div
             className="text-[var(--text)] opacity-70 text-lg md:text-xl max-w-3xl leading-relaxed"
-            dangerouslySetInnerHTML={{ __html: cert.description }}
+            dangerouslySetInnerHTML={{ __html: cert.description || '' }}
           />
         </motion.div>
 
@@ -133,7 +133,7 @@ export default function CertificateDetailPage({
               <div className="prose prose-invert max-w-none text-[var(--text)] opacity-80 leading-relaxed">
                 <div
                   className="text-base sm:text-lg mb-4"
-                  dangerouslySetInnerHTML={{ __html: cert.description }}
+                  dangerouslySetInnerHTML={{ __html: cert.description || '' }}
                 />
                 <p className="text-base sm:text-lg">
                   This certification represents a significant milestone in

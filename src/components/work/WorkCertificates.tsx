@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Icon } from '@iconify/react'
 import { motion, useTransform, AnimatePresence } from 'motion/react'
 import { useSectionProgress } from '../../hooks/useSectionProgress'
-import { useAchievements } from '../../hooks/useAchievement'
+import { useAchievements, type Achievement } from '../../hooks/useAchievement'
 import { Link } from '@tanstack/react-router'
 import { CardBody, CardContainer, CardItem } from '../ui/3d-card'
 
@@ -54,14 +54,14 @@ export default function WorkCertificates() {
                         Achievements
                     </h2>
                     <p className="text-[var(--text)] opacity-70 text-lg sm:text-xl max-w-2xl leading-relaxed font-medium">
-                        Validasi keahlian profesional, capaian, dan komitmen belajar berkelanjutan.
+                        Validating professional skills, achievements, and commitment to continuous learning.
                     </p>
                 </div>
 
                 <div className="flex flex-col gap-12 w-full">
                     <motion.div layout className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 sm:gap-10">
                         <AnimatePresence mode="popLayout">
-                            {displayedCertificates.map((cert: any) => (
+                            {displayedCertificates.map((cert: Achievement) => (
                                 <motion.div
                                     layout
                                     initial={{ opacity: 0, y: 50, scale: 0.95 }}
@@ -111,7 +111,7 @@ export default function WorkCertificates() {
                                                     className="px-5 py-2.5 rounded-xl bg-amber-500 text-white text-xs font-black tracking-wider uppercase hover:shadow-[0_0_20px_rgba(245,158,11,0.5)] transition-shadow duration-300 flex items-center gap-2"
                                                 >
                                                     <Icon icon="ph:eye-bold" className="w-4 h-4" />
-                                                    Detail
+                                                    Details
                                                 </CardItem>
                                             </div>
                                         </CardBody>

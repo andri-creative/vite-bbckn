@@ -22,7 +22,7 @@ export default function MainLayout() {
 
         // 1. Prefetch Projects (Infinite Query - limit: 6)
         queryClient.prefetchInfiniteQuery({
-            queryKey: ["projects"],
+            queryKey: ["projects", 6],
             queryFn: async () => {
                 return await ProjectServices.getProjects(1, 6)
             },

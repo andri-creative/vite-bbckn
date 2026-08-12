@@ -1,10 +1,7 @@
 import { Icon } from '@iconify/react'
-import { motion } from 'motion/react'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import { GitHub } from '@/components/icons/GitHub'
-import { Situs } from '@/components/icons/Situs'
-import { useProjectById } from '../hooks/useProject'
+import { useProjectById, useProjects } from '../hooks/useProject'
 import { resolveThemeColor } from '../lib/utils'
 
 interface ProjectDetailPageProps {
@@ -12,30 +9,62 @@ interface ProjectDetailPageProps {
 }
 
 export default function ProjectDetailPage({ slug }: ProjectDetailPageProps) {
-    const { data: project, isLoading } = useProjectById(slug)
+    const { data: project, isLoading: isProjectLoading } = useProjectById(slug)
+    const { data: projectsInfiniteData, isLoading: isListLoading } = useProjects(50)
 
-    // Scroll to top on mount
+    const allProjects = projectsInfiniteData?.pages.flatMap(page => page.data) || []
+    const otherProjects = allProjects.filter((item: any) => {
+        const itemSlug = item.slug || item._id || item.id;
+        return String(itemSlug) !== String(slug) && String(item._id) !== String(slug) && String(item.id) !== String(slug);
+    });
+
+    const topOtherProjects = otherProjects.slice(0, 5)
+    const featuredFirst = topOtherProjects[0]
+    const remainingCards = topOtherProjects.slice(1)
+
+    const [selectedImageIndex, setSelectedImageIndex] = useState(0)
+
+    // Scroll to top when slug changes
     useEffect(() => {
         window.scrollTo(0, 0)
-    }, [])
+    }, [slug])
 
-    if (isLoading && !project) {
-        return null;
+    if (isProjectLoading && !project) {
+        return (
+            <div className="w-full min-h-[70vh] flex flex-col items-center justify-center px-6 text-center">
+                <div className="p-3 rounded-xl bg-[var(--accent-bg)]/50 backdrop-blur-xl border border-[var(--border)] shadow-md mb-3">
+                    <Icon
+                        icon="ph:spinner-gap-bold"
+                        className="w-6 h-6 text-amber-500 animate-spin"
+                    />
+                </div>
+                <p className="text-[var(--text)] opacity-70 text-[11px] font-bold uppercase tracking-widest">
+                    Loading project...
+                </p>
+            </div>
+        )
     }
 
     if (!project) {
         return (
-            <div className="w-full min-h-screen flex flex-col items-center justify-center bg-[var(--bg)] px-6">
-                <Icon icon="ph:file-dashed-bold" className="w-20 h-20 text-[var(--text)] opacity-20 mb-6" />
-                <h1 className="text-3xl font-bold text-[var(--text-h)] mb-4">Project Not Found</h1>
-                <p className="text-[var(--text)] opacity-60 text-center mb-8">
-                    The project you're looking for doesn't exist or has been removed.
+            <div className="w-full min-h-[70vh] flex flex-col items-center justify-center px-6 text-center">
+                <div className="p-4 rounded-xl bg-[var(--accent-bg)]/50 backdrop-blur-xl border border-[var(--border)] shadow-md mb-4">
+                    <Icon
+                        icon="ph:file-dashed-bold"
+                        className="w-10 h-10 text-[var(--text)] opacity-40"
+                    />
+                </div>
+                <h1 className="text-xl font-bold text-[var(--text-h)] mb-2">
+                    Project Not Found
+                </h1>
+                <p className="text-[var(--text)] opacity-60 mb-6 text-xs max-w-xs">
+                    The project "{slug}" could not be found.
                 </p>
                 <Link
                     to="/work"
-                    className="px-6 py-3 rounded-xl bg-[var(--accent-bg)] border border-[var(--border)] text-[var(--text-h)] font-bold tracking-widest uppercase text-sm hover:shadow-lg transition-all hover:-translate-y-1"
+                    className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-[11px] tracking-widest uppercase shadow-md shadow-amber-500/20 transition-all hover:scale-105"
                 >
-                    Back to Work
+                    Back to Projects
                 </Link>
             </div>
         )
@@ -45,224 +74,325 @@ export default function ProjectDetailPage({ slug }: ProjectDetailPageProps) {
         ? project.imageUrls
         : (Array.isArray(project.image) && project.image.length > 0
             ? project.image
-            : (typeof project.image === 'string' && project.image ? [project.image] : ['https://via.placeholder.com/600']))
+            : (typeof project.image === 'string' && project.image ? [project.image] : []))
+
+    const activeImage = images[selectedImageIndex] || images[0] || ''
     const themeColor = resolveThemeColor(project.color, project.accent)
     const techStack = project.techStack || project.tags || []
     const tools = project.tools || []
 
     return (
-        <main className="relative w-full min-h-screen bg-[var(--bg)] pt-24 pb-32 overflow-hidden">
-            {/* Background Glow */}
-            <div className={`absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[400px] blur-[120px] opacity-20 pointer-events-none rounded-full`} style={{ background: `linear-gradient(to bottom, ${themeColor}, transparent)` }} />
-
-            <div className="max-w-5xl w-full mx-auto px-6 relative z-10">
-                {/* Back Button */}
-                <motion.div
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    className="mb-12"
-                >
+        <main className="relative w-full min-h-screen bg-[var(--bg)] text-[var(--text)] pt-20 sm:pt-24 pb-24">
+            <div className="max-w-[1200px] mx-auto px-6 flex flex-col gap-6 relative z-10">
+                {/* Navigation Bar Header */}
+                <div className="flex items-center justify-between">
                     <Link
                         to="/work"
-                        className="inline-flex items-center gap-2 text-[var(--text)] opacity-60 hover:opacity-100 transition-opacity font-medium"
+                        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--accent-bg)]/60 hover:bg-[var(--accent-bg)] border border-[var(--border)] hover:border-amber-500/40 text-[11px] font-bold uppercase tracking-wider text-[var(--text-h)] hover:text-amber-400 transition-all shadow-sm group"
                     >
-                        <Icon icon="ph:arrow-left-bold" /> Back to Projects
+                        <Icon icon="ph:arrow-left-bold" className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
+                        <span>Back to Projects</span>
                     </Link>
-                </motion.div>
 
-                {/* Header */}
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="flex flex-col gap-6 mb-16"
-                >
-                    <div className="flex flex-wrap items-center gap-4">
-                        <span className="px-3 py-1.5 rounded-lg bg-[var(--accent-bg)] border border-[var(--border)] text-[var(--text-h)] text-xs font-bold uppercase tracking-widest shadow-sm">
-                            {project.category || 'PROJECT'}
-                        </span>
-                        <div
-                            className={`w-10 h-10 rounded-xl bg-[var(--bg)]/80 backdrop-blur-md border flex items-center justify-center shadow-lg`}
-                            style={{ color: themeColor, borderColor: `${themeColor}40` }}
-                        >
-                            <Icon icon={project.icon || 'ph:folder-bold'} className="w-5 h-5" />
-                        </div>
-                    </div>
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-sm flex items-center gap-1">
+                        <Icon icon="ph:folder-open-bold" className="w-3 h-3" />
+                        {project.category || 'Project'}
+                    </span>
+                </div>
 
-                    <h1 className="text-4xl md:text-6xl font-extrabold text-[var(--text-h)] tracking-tight leading-tight">
-                        {project.title}
-                    </h1>
+                {/* 2-Column Grid Aligned Perfectly with Navbar */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
 
-                    <p className="text-[var(--text)] opacity-70 text-lg md:text-xl max-w-3xl leading-relaxed font-medium">
-                        {project.summary || 'SUMMARY IS MISSING'}
-                    </p>
-                </motion.div>
+                    {/* LEFT SIDEBAR: Other Projects */}
+                    <div className="order-2 lg:order-1 lg:col-span-4 flex flex-col gap-4 lg:sticky lg:top-24">
+                        <div className="p-4 rounded-2xl bg-[var(--accent-bg)]/40 backdrop-blur-xl border border-[var(--border)] shadow-lg flex flex-col gap-3">
+                            
+                            {/* Sidebar Title Header */}
+                            <div className="flex items-center justify-between border-b border-[var(--border)]/60 pb-3">
+                                <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--text-h)] flex items-center gap-2">
+                                    <Icon icon="ph:squares-four-bold" className="text-amber-500 w-4 h-4" />
+                                    <span>Other Projects</span>
+                                </h3>
+                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                                    {topOtherProjects.length}
+                                </span>
+                            </div>
 
-                {/* Cover / Gallery */}
-                <motion.div
-                    initial={{ opacity: 0, y: 40 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.1 }}
-                    className="flex flex-col gap-6 mb-20"
-                >
-                    {/* Main Big Image */}
-                    <div className="relative w-full aspect-video rounded-3xl overflow-hidden border border-[var(--border)] shadow-2xl shadow-black/20">
-                        <img
-                            src={images[0]}
-                            alt={`${project.title} Cover`}
-                            className="w-full h-full object-cover"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
-                    </div>
-
-                    {/* Additional Images Grid if array has more than 1 image */}
-                    {images.length > 1 && (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                            {images.slice(1).map((img: string, idx: number) => (
-                                <div key={idx} className="relative w-full aspect-video rounded-2xl overflow-hidden border border-[var(--border)] shadow-lg">
-                                    <img
-                                        src={img}
-                                        alt={`${project.title} screenshot ${idx + 1}`}
-                                        className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-                                    />
+                            {/* Top 1 Featured Card (Big Image) + Next 4 Horizontal Cards (With Thumbnails) */}
+                            {isListLoading && topOtherProjects.length === 0 ? (
+                                <div className="py-6 text-center text-xs text-[var(--text)] opacity-50">
+                                    Loading list...
                                 </div>
-                            ))}
+                            ) : (
+                                <div className="flex flex-col gap-3">
+                                    {/* 1. TOP 1 ITEM: Big Featured Card with Image on Top */}
+                                    {featuredFirst && (() => {
+                                        const itemSlug = featuredFirst.slug || featuredFirst._id || featuredFirst.id;
+                                        const itemImg = Array.isArray(featuredFirst.imageUrls) && featuredFirst.imageUrls.length > 0
+                                            ? featuredFirst.imageUrls[0]
+                                            : (Array.isArray(featuredFirst.image) && featuredFirst.image.length > 0 ? featuredFirst.image[0] : (typeof featuredFirst.image === 'string' ? featuredFirst.image : ''));
+
+                                        return (
+                                            <Link
+                                                key={featuredFirst._id || featuredFirst.id || featuredFirst.slug}
+                                                to="/project/$slug"
+                                                params={{ slug: String(itemSlug) }}
+                                                className="group flex flex-col gap-2.5 p-3 rounded-xl border bg-[var(--bg)]/60 hover:bg-[var(--accent-bg)] border-[var(--border)] hover:border-amber-500/40 transition-all shadow-sm"
+                                            >
+                                                {/* Image Preview Container */}
+                                                <div className="w-full h-32 sm:h-36 rounded-lg overflow-hidden border border-[var(--border)] bg-[var(--accent-bg)] relative">
+                                                    {itemImg ? (
+                                                        <img src={itemImg} alt={featuredFirst.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                                                    ) : (
+                                                        <div className="w-full h-full flex items-center justify-center text-[var(--text)] opacity-40">
+                                                            <Icon icon="ph:folder-bold" className="w-6 h-6" />
+                                                        </div>
+                                                    )}
+                                                    <div className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/80 backdrop-blur-md text-[9px] font-bold text-amber-400 uppercase tracking-wider border border-white/10">
+                                                        {featuredFirst.category || 'Project'}
+                                                    </div>
+                                                </div>
+
+                                                {/* Title Info */}
+                                                <div className="flex items-center justify-between gap-2 px-0.5">
+                                                    <h4 className="text-xs font-bold text-[var(--text-h)] group-hover:text-amber-400 truncate transition-colors">
+                                                        {featuredFirst.title}
+                                                    </h4>
+                                                    <Icon icon="ph:arrow-right-bold" className="w-3.5 h-3.5 text-[var(--text)] opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0" />
+                                                </div>
+                                            </Link>
+                                        )
+                                    })()}
+
+                                    {/* 2. REMAINING ITEMS (#2 to #5): Text-Only Cards with Truncated Summary (No Image) */}
+                                    {remainingCards.length > 0 && (
+                                        <div className="flex flex-col gap-2 border-t border-[var(--border)]/50 pt-2.5">
+                                            {remainingCards.map((item: any) => {
+                                                const itemSlug = item.slug || item._id || item.id;
+                                                const summaryText = item.summary || (item.content ? item.content.replace(/<[^>]+>/g, '') : '');
+
+                                                return (
+                                                    <Link
+                                                        key={item._id || item.id || item.slug}
+                                                        to="/project/$slug"
+                                                        params={{ slug: String(itemSlug) }}
+                                                        className="p-2.5 rounded-xl border bg-[var(--bg)]/40 hover:bg-[var(--accent-bg)] border-[var(--border)]/60 hover:border-amber-500/40 opacity-85 hover:opacity-100 transition-all flex flex-col gap-1 group shadow-sm hover:translate-x-0.5"
+                                                    >
+                                                        {/* Header Row: Category & Arrow */}
+                                                        <div className="flex items-center justify-between gap-2">
+                                                            <span className="text-[9px] font-bold uppercase tracking-wider text-amber-400 truncate">
+                                                                {item.category || 'Project'}
+                                                            </span>
+                                                            <Icon icon="ph:arrow-right-bold" className="w-3 h-3 text-[var(--text)] opacity-30 group-hover:opacity-100 group-hover:text-amber-400 group-hover:translate-x-0.5 transition-all shrink-0" />
+                                                        </div>
+
+                                                        {/* Project Title */}
+                                                        <h4 className="text-xs font-bold text-[var(--text-h)] group-hover:text-amber-400 truncate transition-colors">
+                                                            {item.title}
+                                                        </h4>
+
+                                                        {/* Short Truncated Description - 2 Lines */}
+                                                        {summaryText && (
+                                                            <p className="text-[10px] text-[var(--text)] opacity-60 line-clamp-2 font-medium leading-relaxed">
+                                                                {summaryText}
+                                                            </p>
+                                                        )}
+                                                    </Link>
+                                                )
+                                            })}
+                                        </div>
+                                    )}
+                                </div>
+                            )}
                         </div>
-                    )}
-                </motion.div>
+                    </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-16">
-                    {/* Main Content Area */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.2 }}
-                        className="lg:col-span-2 flex flex-col gap-10"
-                    >
-                        <div>
-                            <h2
-                                className="text-2xl font-bold mb-6 flex items-center gap-3"
-                                style={{ color: themeColor }}
-                            >
-                                <Icon icon="ph:info-bold" />
-                                About The Project
-                            </h2>
-                            {/* Render HTML content safely with premium prose styles */}
-                            <div
-                                className="prose prose-invert prose-lg max-w-none text-[var(--text)]/80 leading-loose prose-headings:text-[var(--text-h)] prose-headings:font-bold prose-a:text-[var(--accent)] prose-strong:text-[var(--text-h)] prose-img:rounded-2xl prose-img:shadow-2xl prose-hr:border-[var(--border)]"
-                                dangerouslySetInnerHTML={{ __html: project.content || '<p>No detailed content available.</p>' }}
-                            />
-                        </div>
-                    </motion.div>
+                    {/* RIGHT SIDE: Main Project Content */}
+                    <div className="order-1 lg:order-2 lg:col-span-8 flex flex-col gap-6">
 
-                    {/* Sidebar Metadata */}
-                    <motion.div
-                        initial={{ opacity: 0, x: 30 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.3 }}
-                        className="flex flex-col gap-10"
-                    >
-                        <div className="p-8 rounded-3xl bg-[var(--accent-bg)] border border-[var(--border)] shadow-lg flex flex-col gap-8">
-                            <h3 className="text-xl font-bold text-[var(--text-h)] border-b border-[var(--border)] pb-4">
-                                Project Details
-                            </h3>
-
-                            <ul className="flex flex-col gap-6">
-                                {project.company && (
-                                    <li className="flex flex-col gap-1">
-                                        <span className="text-[var(--text)] opacity-50 text-xs font-bold uppercase tracking-widest flex items-center gap-2">
-                                            <Icon icon="ph:buildings-bold" /> Company
-                                        </span>
-                                        <span className="text-[var(--text-h)] font-medium">{project.company}</span>
-                                    </li>
-                                )}
+                        {/* Title & Category Header */}
+                        <div className="flex flex-col gap-1.5">
+                            <div className="flex flex-wrap items-center gap-2">
+                                <span className="px-2 py-0.5 rounded-md text-[9px] font-bold uppercase tracking-wider bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                                    {project.category || 'Project'}
+                                </span>
                                 {project.workType && (
-                                    <li className="flex flex-col gap-1">
-                                        <span className="text-[var(--text)] opacity-50 text-xs font-bold uppercase tracking-widest flex items-center gap-2">
-                                            <Icon icon="ph:briefcase-bold" /> Work Type
-                                        </span>
-                                        <span className="text-[var(--text-h)] font-medium">{project.workType}</span>
-                                    </li>
+                                    <span className="px-2 py-0.5 rounded-md text-[9px] font-bold uppercase tracking-wider bg-[var(--accent-bg)] text-[var(--text)] opacity-70 border border-[var(--border)]">
+                                        {project.workType}
+                                    </span>
                                 )}
-                                {project.duration && (
-                                    <li className="flex flex-col gap-1">
-                                        <span className="text-[var(--text)] opacity-50 text-xs font-bold uppercase tracking-widest flex items-center gap-2">
-                                            <Icon icon="ph:clock-bold" /> Duration
-                                        </span>
-                                        <span className="text-[var(--text-h)] font-medium">{project.duration}</span>
-                                    </li>
-                                )}
-                                {project.location && (
-                                    <li className="flex flex-col gap-1">
-                                        <span className="text-[var(--text)] opacity-50 text-xs font-bold uppercase tracking-widest flex items-center gap-2">
-                                            <Icon icon="ph:map-pin-bold" /> Location
-                                        </span>
-                                        <span className="text-[var(--text-h)] font-medium">{project.location}</span>
-                                    </li>
-                                )}
-                            </ul>
+                            </div>
+
+                            <h1 className="text-xl sm:text-2xl font-bold text-[var(--text-h)] tracking-tight leading-snug">
+                                {project.title}
+                            </h1>
+
+                            {project.summary && (
+                                <p className="text-xs leading-relaxed text-[var(--text)] opacity-75 font-medium max-w-2xl">
+                                    {project.summary}
+                                </p>
+                            )}
                         </div>
 
-                        <div className="flex flex-col gap-4">
-                            <h3 className="text-sm font-bold text-[var(--text)] opacity-60 uppercase tracking-widest mb-2 border-b border-[var(--border)] pb-2">Technologies</h3>
-                            <div className="flex flex-wrap gap-2">
-                                {techStack.map((tag: any) => {
-                                    const label = typeof tag === 'string' ? tag : tag.label;
-                                    return (
-                                        <span key={label} className="px-3 py-1.5 rounded-lg bg-[var(--bg)] border border-[var(--border)] text-xs font-bold text-[var(--text-h)] shadow-sm">
-                                            {label}
+                        {/* Metadata Specs Bar */}
+                        <div className="p-4 sm:p-5 rounded-xl bg-[var(--accent-bg)]/40 backdrop-blur-xl border border-[var(--border)] shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                            <div className="flex flex-wrap items-center gap-4 text-xs">
+                                <div className="flex flex-col gap-0.5">
+                                    <span className="text-[9px] font-bold uppercase tracking-widest text-[var(--text)] opacity-50 flex items-center gap-1">
+                                        <Icon icon="ph:buildings-bold" className="text-amber-500 w-3 h-3" />
+                                        Client / Company
+                                    </span>
+                                    <span className="font-bold text-[var(--text-h)] text-xs">
+                                        {project.company || 'Personal Project'}
+                                    </span>
+                                </div>
+
+                                <div className="flex flex-col gap-0.5 border-l border-[var(--border)] pl-4">
+                                    <span className="text-[9px] font-bold uppercase tracking-widest text-[var(--text)] opacity-50 flex items-center gap-1">
+                                        <Icon icon="ph:clock-bold" className="text-amber-500 w-3 h-3" />
+                                        Duration
+                                    </span>
+                                    <span className="font-bold text-[var(--text-h)] text-xs">
+                                        {project.duration || 'Completed'}
+                                    </span>
+                                </div>
+
+                                {project.location && (
+                                    <div className="flex flex-col gap-0.5 border-l border-[var(--border)] pl-4">
+                                        <span className="text-[9px] font-bold uppercase tracking-widest text-[var(--text)] opacity-50 flex items-center gap-1">
+                                            <Icon icon="ph:map-pin-bold" className="text-amber-500 w-3 h-3" />
+                                            Location
                                         </span>
-                                    );
-                                })}
+                                        <span className="font-bold text-[var(--text-h)] text-xs">
+                                            {project.location}
+                                        </span>
+                                    </div>
+                                )}
+                            </div>
+
+                            {/* Action Buttons */}
+                            <div className="flex items-center gap-2.5 shrink-0 pt-3 sm:pt-0 border-t sm:border-t-0 sm:border-l border-[var(--border)] sm:pl-4">
+                                {(project.live || project.demoUrl) && (
+                                    <a
+                                        href={project.live || project.demoUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="px-3.5 py-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500 text-amber-400 hover:text-slate-950 border border-amber-500/30 text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm active:scale-95 whitespace-nowrap shrink-0"
+                                    >
+                                        <Icon icon="ph:arrow-square-out-bold" className="w-3.5 h-3.5 shrink-0" />
+                                        <span className="whitespace-nowrap">Live Demo</span>
+                                    </a>
+                                )}
+                                {(project.repo || project.githubUrl) && (
+                                    <a
+                                        href={project.repo || project.githubUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="px-3.5 py-1.5 rounded-lg bg-[var(--bg)] hover:bg-[var(--accent-bg)] text-[var(--text-h)] border border-[var(--border)] text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm active:scale-95 whitespace-nowrap shrink-0"
+                                    >
+                                        <Icon icon="ph:github-logo-bold" className="w-3.5 h-3.5 shrink-0" />
+                                        <span className="whitespace-nowrap">Source Code</span>
+                                    </a>
+                                )}
                             </div>
                         </div>
 
-                        {tools.length > 0 && (
-                            <div className="flex flex-col gap-4 mt-2">
-                                <h3 className="text-sm font-bold text-[var(--text)] opacity-60 uppercase tracking-widest mb-2 border-b border-[var(--border)] pb-2">Tools & Integrations</h3>
-                                <div className="flex flex-wrap items-center gap-3">
-                                    {tools.map((item: any, index: number) => (
-                                        item.icon && (
-                                            <span
-                                                key={item._id || item.label || index}
-                                                title={item.label}
-                                                className={`flex items-center justify-center w-11 h-11 rounded-xl bg-[var(--bg)] border border-[var(--border)] shadow-md transition-transform hover:scale-110 hover:shadow-xl`}
-                                                style={{ color: themeColor }}
-                                            >
-                                                <span className="w-6 h-6 flex items-center justify-center [&>svg]:w-full [&>svg]:h-full" dangerouslySetInnerHTML={{ __html: item.icon }} />
-                                            </span>
-                                        )
-                                    ))}
+                        {/* Main Showcase Image Frame - Natural Aspect Ratio (No cropping, No black margins) */}
+                        {activeImage && (
+                            <div className="flex flex-col gap-3">
+                                <div className="relative w-full rounded-2xl overflow-hidden bg-[var(--accent-bg)] border border-[var(--border)] shadow-xl group">
+                                    <img
+                                        src={activeImage}
+                                        alt={project.title}
+                                        className="w-full h-auto block group-hover:scale-[1.02] transition-transform duration-500"
+                                    />
+                                    <div className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/80 backdrop-blur-md border border-white/10 text-white text-[10px] font-mono font-bold z-10 shadow-md">
+                                        Preview {selectedImageIndex + 1} / {images.length}
+                                    </div>
                                 </div>
+
+                                {/* Thumbnail Selector Grid */}
+                                {images.length > 1 && (
+                                    <div className="grid grid-cols-5 sm:grid-cols-6 gap-2.5">
+                                        {images.map((img: string, idx: number) => (
+                                            <button
+                                                key={idx}
+                                                onClick={() => setSelectedImageIndex(idx)}
+                                                className={`relative h-16 sm:h-20 rounded-xl overflow-hidden border transition-all ${
+                                                    selectedImageIndex === idx
+                                                        ? "border-amber-500 ring-2 ring-amber-500/30 scale-95 shadow-md"
+                                                        : "border-[var(--border)] opacity-60 hover:opacity-100"
+                                                }`}
+                                            >
+                                                <img src={img} alt={`Thumb ${idx + 1}`} className="w-full h-full object-cover" />
+                                            </button>
+                                        ))}
+                                    </div>
+                                )}
                             </div>
                         )}
 
-                        {/* Action Buttons */}
-                        <div className="flex flex-col gap-3 mt-6">
-                            {(project.live || project.demoUrl) && (
-                                <a
-                                    href={project.live || project.demoUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className={`w-full py-4 rounded-xl flex items-center justify-center gap-3 border transition-all shadow-lg hover:-translate-y-1 font-extrabold uppercase tracking-widest text-sm`}
-                                    style={{ backgroundColor: `${themeColor}20`, borderColor: themeColor, color: themeColor }}
-                                >
-                                    <Situs className="w-5 h-5" />
-                                    Visit Live Site
-                                </a>
+                        {/* Description Content */}
+                        <div className="flex flex-col gap-2 pt-1">
+                            <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--text-h)] flex items-center gap-1.5 border-b border-[var(--border)] pb-2">
+                                <Icon icon="ph:info-bold" className="text-amber-500 w-3.5 h-3.5" />
+                                <span>About The Project</span>
+                            </h2>
+                            <div
+                                className="text-xs sm:text-sm leading-relaxed text-[var(--text)] opacity-85 prose prose-invert max-w-none pt-1 prose-headings:text-[var(--text-h)] prose-headings:font-bold prose-a:text-amber-400 prose-strong:text-[var(--text-h)] prose-img:rounded-xl prose-img:shadow-xl"
+                                dangerouslySetInnerHTML={{ __html: project.content || project.description || '<p>No detailed description available.</p>' }}
+                            />
+                        </div>
+
+                        {/* Tech & Tools Footer */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-[var(--border)]/60">
+                            {techStack.length > 0 && (
+                                <div className="flex flex-col gap-2">
+                                    <h3 className="text-[10px] font-bold uppercase tracking-widest text-[var(--text)] opacity-50 flex items-center gap-1">
+                                        <Icon icon="ph:code-bold" className="text-amber-500 w-3 h-3" />
+                                        <span>Technologies</span>
+                                    </h3>
+                                    <div className="flex flex-wrap gap-1.5">
+                                        {techStack.map((tag: any) => {
+                                            const label = typeof tag === 'string' ? tag : tag.label;
+                                            return (
+                                                <span
+                                                    key={label}
+                                                    className="px-2.5 py-0.5 rounded-md bg-[var(--accent-bg)] border border-[var(--border)] text-[11px] font-bold text-[var(--text-h)] shadow-sm"
+                                                >
+                                                    {label}
+                                                </span>
+                                            );
+                                        })}
+                                    </div>
+                                </div>
                             )}
-                            {(project.repo || project.githubUrl) && (
-                                <a
-                                    href={project.repo || project.githubUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="w-full py-4 rounded-xl flex items-center justify-center gap-3 bg-[var(--bg)] border border-[var(--border)] text-[var(--text-h)] text-sm font-extrabold uppercase tracking-widest hover:bg-[var(--border)] transition-all shadow-md hover:-translate-y-1"
-                                >
-                                    <GitHub className="w-5 h-5" />
-                                    Source Code
-                                </a>
+
+                            {tools.length > 0 && (
+                                <div className="flex flex-col gap-2">
+                                    <h3 className="text-[10px] font-bold uppercase tracking-widest text-[var(--text)] opacity-50 flex items-center gap-1">
+                                        <Icon icon="ph:wrench-bold" className="text-amber-500 w-3 h-3" />
+                                        <span>Tools</span>
+                                    </h3>
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        {tools.map((item: any, index: number) => (
+                                            item.icon && (
+                                                <span
+                                                    key={item._id || item.label || index}
+                                                    title={item.label}
+                                                    className="flex items-center justify-center w-8 h-8 rounded-lg bg-[var(--accent-bg)] border border-[var(--border)] shadow-sm transition-transform hover:scale-110"
+                                                    style={{ color: themeColor }}
+                                                >
+                                                    <span className="w-3.5 h-3.5 flex items-center justify-center [&>svg]:w-full [&>svg]:h-full" dangerouslySetInnerHTML={{ __html: item.icon }} />
+                                                </span>
+                                            )
+                                        ))}
+                                    </div>
+                                </div>
                             )}
                         </div>
-                    </motion.div>
+
+                    </div>
                 </div>
             </div>
         </main>

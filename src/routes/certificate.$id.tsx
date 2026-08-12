@@ -1,11 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router'
-import CertificateDetailPage from '../pages/CertificateDetailPage'
+import CertiDetailPage from '../pages/CertiDetailPage'
 
 export const Route = createFileRoute('/certificate/$id')({
-    component: CertificateRouteComponent,
+    component: function CertificateRouteComponent() {
+        const { id } = Route.useParams()
+        return <CertiDetailPage slug={id} />
+    },
 })
-
-function CertificateRouteComponent() {
-    const { id } = Route.useParams()
-    return <CertificateDetailPage id={id} />
-}

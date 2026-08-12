@@ -36,7 +36,7 @@ export default function WorkProjects() {
         <section
             ref={ref}
             id="projects"
-            className="relative w-full min-h-screen flex flex-col items-center justify-center px-4 sm:px-8 py-32 border-b border-[var(--border)] overflow-hidden bg-[var(--bg)]"
+            className="relative w-full min-h-screen flex flex-col items-center justify-start px-4 sm:px-8 pt-24 sm:pt-28 pb-24 border-b border-[var(--border)] overflow-hidden bg-[var(--bg)]"
         >
             {/* Cinematic Background Elements */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
@@ -45,7 +45,7 @@ export default function WorkProjects() {
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-5xl h-[300px] bg-[var(--accent)]/5 rounded-full blur-[100px]" />
             </div>
 
-            <motion.div style={{ opacity, y }} className="max-w-[1400px] w-full relative z-10 flex flex-col gap-16">
+            <motion.div style={{ opacity, y }} className="max-w-[1400px] w-full relative z-10 flex flex-col gap-10">
 
                 {/* Header Section */}
                 <div className="flex flex-col items-center text-center">
@@ -53,15 +53,15 @@ export default function WorkProjects() {
                         initial={{ opacity: 0, scale: 0.8 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--accent-bg)]/50 backdrop-blur-md text-[var(--accent)] text-xs font-bold tracking-widest uppercase mb-6 shadow-xl"
+                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--accent-bg)]/50 backdrop-blur-md text-[var(--accent)] text-[11px] font-bold tracking-widest uppercase mb-3 shadow-md"
                     >
-                        <Icon icon="ph:star-four-fill" className="w-4 h-4 animate-spin-slow" />
+                        <Icon icon="ph:star-four-fill" className="w-3.5 h-3.5 animate-spin-slow" />
                         Selected Works
                     </motion.div>
-                    <h1 className="text-5xl sm:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-b from-[var(--text-h)] to-[var(--text-h)]/50 tracking-tighter mb-6 leading-tight">
+                    <h2 className="text-2xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-[var(--text-h)] to-[var(--text-h)]/50 tracking-tight mb-3 leading-tight">
                         Featured Projects
-                    </h1>
-                    <p className="text-[var(--text)] opacity-70 text-lg sm:text-xl max-w-2xl leading-relaxed font-medium">
+                    </h2>
+                    <p className="text-[var(--text)] opacity-70 text-sm sm:text-base max-w-xl leading-relaxed font-medium">
                         A curated selection of my most impactful digital products.
                         Blending cutting-edge technology with world-class design.
                     </p>

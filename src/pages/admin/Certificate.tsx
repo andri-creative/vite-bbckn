@@ -7,7 +7,7 @@ import {
     useDeleteAchievement
 } from '@/hooks/useAchievement';
 import TiptapEditor from '@/components/ui/TiptapEditor';
-import { compressImage, slugify } from '@/components/admin/project/utils';
+import { compressImage, slugify, getPdfEmbedUrl } from '@/components/admin/project/utils';
 
 const initialFormState = {
     title: '',
@@ -21,6 +21,16 @@ const initialFormState = {
     tags: [] as string[],
     label: '',
     status: true
+};
+
+const isPdfFile = (file: File | null, urlOrPath: string | null) => {
+    if (file) {
+        return file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+    }
+    if (urlOrPath) {
+        return urlOrPath.toLowerCase().endsWith('.pdf') || urlOrPath.toLowerCase().includes('.pdf');
+    }
+    return false;
 };
 
 export default function CertificateAdmin() {
@@ -79,6 +89,7 @@ export default function CertificateAdmin() {
             URL.revokeObjectURL(preview);
             setPreview(null);
         }
+        setExistingImage(null);
     };
 
     const handleAddTag = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -141,7 +152,7 @@ export default function CertificateAdmin() {
         setErrorMsg('');
 
         if (!selectedFile && !existingImage) {
-            setErrorMsg('Harap pilih atau upload 1 gambar sertifikat.');
+            setErrorMsg('Harap pilih atau upload 1 file gambar atau PDF sertifikat.');
             return;
         }
 
@@ -166,10 +177,15 @@ export default function CertificateAdmin() {
 
         try {
             if (selectedFile) {
-                setIsCompressing(true);
-                const compressed = await compressImage(selectedFile);
-                setIsCompressing(false);
-                formDataPayload.append('image', compressed);
+                const isPdf = isPdfFile(selectedFile, null);
+                if (isPdf) {
+                    formDataPayload.append('image', selectedFile);
+                } else {
+                    setIsCompressing(true);
+                    const compressed = await compressImage(selectedFile);
+                    setIsCompressing(false);
+                    formDataPayload.append('image', compressed);
+                }
             } else if (existingImage) {
                 formDataPayload.append('image', existingImage);
             }
@@ -413,9 +429,11 @@ export default function CertificateAdmin() {
 
                         {/* COLUMN 2: Image Uploader, Tags, Description */}
                         <div className="flex flex-col gap-6">
-                            {/* Image Uploader */}
+                            {/* Image / PDF Uploader */}
                             <div>
-                                <label className="block text-sm font-semibold mb-2" style={{ color: 'var(--text-h)' }}>Certificate Image (1 Image Only) *</label>
+                                <label className="block text-sm font-semibold mb-2" style={{ color: 'var(--text-h)' }}>
+                                    Certificate File (Image / PDF) *
+                                </label>
 
                                 {!preview && !existingImage ? (
                                     <label
@@ -424,26 +442,36 @@ export default function CertificateAdmin() {
                                     >
                                         <div className="flex flex-col items-center justify-center text-center px-4 py-6">
                                             <Icon icon="ph:cloud-arrow-up-bold" className="w-8 h-8 text-amber-500 mb-2 group-hover:scale-110 transition-transform" />
-                                            <p className="mb-1 text-xs font-semibold" style={{ color: 'var(--text-h)' }}>Click to upload image</p>
-                                            <p className="text-[10px]" style={{ color: 'var(--text)', opacity: 0.6 }}>PNG, JPG, WEBP (Single Image Only)</p>
+                                            <p className="mb-1 text-xs font-semibold" style={{ color: 'var(--text-h)' }}>Click to upload file</p>
+                                            <p className="text-[10px]" style={{ color: 'var(--text)', opacity: 0.6 }}>PNG, JPG, WEBP, or PDF (Single File Only)</p>
                                         </div>
-                                        <input type="file" accept="image/*" onChange={handleFileChange} className="hidden" />
+                                        <input type="file" accept="image/*,application/pdf,.pdf" onChange={handleFileChange} className="hidden" />
                                     </label>
                                 ) : (
                                     <div className="relative w-full aspect-video rounded-2xl overflow-hidden border border-white/10 group bg-black/10">
-                                        <img
-                                            src={preview || existingImage || ''}
-                                            alt="Certificate Preview"
-                                            className="w-full h-full object-cover"
-                                        />
+                                        {isPdfFile(selectedFile, preview || existingImage) ? (
+                                            <div className="w-full h-full overflow-hidden bg-white relative">
+                                                <iframe
+                                                    src={getPdfEmbedUrl(preview || existingImage || '')}
+                                                    title="PDF Preview"
+                                                    className="w-[125%] h-[135%] -mt-[15%] -ml-[12.5%] border-none pointer-events-none select-none"
+                                                />
+                                            </div>
+                                        ) : (
+                                            <img
+                                                src={preview || existingImage || ''}
+                                                alt="Certificate Preview"
+                                                className="w-full h-full object-cover"
+                                            />
+                                        )}
                                         <div className="absolute top-3 left-3 px-2 py-1 rounded bg-black/60 backdrop-blur-md text-white text-[10px] font-bold select-none border border-white/10">
-                                            {preview ? 'New File' : 'Existing Image'}
+                                            {preview ? (isPdfFile(selectedFile, preview) ? 'New PDF' : 'New Image') : (isPdfFile(null, existingImage) ? 'Existing PDF' : 'Existing Image')}
                                         </div>
                                         <button
                                             type="button"
                                             onClick={removeSelectedFile}
                                             className="absolute top-3 right-3 w-8 h-8 rounded-full bg-red-500/90 text-white flex items-center justify-center hover:bg-red-600 transition-all cursor-pointer shadow-lg"
-                                            title="Remove Image"
+                                            title="Remove File"
                                         >
                                             <Icon icon="ph:trash-bold" className="w-4 h-4" />
                                         </button>
@@ -553,12 +581,22 @@ export default function CertificateAdmin() {
                                     </div>
                                 )}
 
-                                {/* Cover image */}
+                                {/* Cover image / PDF */}
                                 <div className="w-full h-44 bg-black/10 relative">
                                     {cert.image ? (
-                                        <img src={cert.image} alt={cert.title} className="w-full h-full object-cover" />
+                                        isPdfFile(null, cert.image) ? (
+                                            <div className="w-full h-full overflow-hidden bg-white relative">
+                                                <iframe
+                                                    src={getPdfEmbedUrl(cert.image)}
+                                                    title={cert.title}
+                                                    className="w-[125%] h-[135%] -mt-[15%] -ml-[12.5%] border-none pointer-events-none select-none"
+                                                />
+                                            </div>
+                                        ) : (
+                                            <img src={cert.image} alt={cert.title} className="w-full h-full object-cover" />
+                                        )
                                     ) : (
-                                        <div className="w-full h-full flex items-center justify-center text-xs opacity-50">No Image</div>
+                                        <div className="w-full h-full flex items-center justify-center text-xs opacity-50">No Image/PDF</div>
                                     )}
                                     <div
                                         className="absolute bottom-3 right-3 px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-amber-500/80 text-white border border-amber-400/10"

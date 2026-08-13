@@ -43,3 +43,11 @@ export const slugify = (text: string) => {
         .replace(/^-+/, '')
         .replace(/-+$/, '');
 };
+
+export const getPdfEmbedUrl = (url: string) => {
+    if (!url) return '';
+    if (url.startsWith('blob:') || url.startsWith('data:') || url.startsWith('/')) {
+        return `${url}#page=1&toolbar=0&navpanes=0&scrollbar=0&view=Fit`;
+    }
+    return `https://docs.google.com/viewer?url=${encodeURIComponent(url)}&embedded=true`;
+};

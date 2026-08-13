@@ -5,6 +5,7 @@ import { CardBody, CardContainer, CardItem } from "../ui/3d-card";
 import { pdfItems } from "../../data/certificates";
 import { useAchievements } from "../../hooks/useAchievement";
 import { Link } from "@tanstack/react-router";
+import { getPdfEmbedUrl } from "../admin/project/utils";
 
 export default function WorkCerti() {
   const { ref, progress } = useSectionProgress();
@@ -106,11 +107,13 @@ export default function WorkCerti() {
                         )}
 
                         {isPdf ? (
-                          <iframe
-                            src={`${item.certificateImage}#page=1&toolbar=0&navpanes=0&scrollbar=0&view=Fit`}
-                            title={item.certificateTitle}
-                            className="w-full h-full border-none pointer-events-none"
-                          />
+                          <div className="w-full h-full overflow-hidden bg-white relative">
+                            <iframe
+                              src={getPdfEmbedUrl(item.certificateImage)}
+                              title={item.certificateTitle}
+                              className="w-[125%] h-[135%] -mt-[15%] -ml-[12.5%] border-none pointer-events-none select-none"
+                            />
+                          </div>
                         ) : (
                           <img
                             src={item.certificateImage}

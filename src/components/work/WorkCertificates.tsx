@@ -5,6 +5,7 @@ import { useSectionProgress } from '../../hooks/useSectionProgress'
 import { useAchievements, type Achievement } from '../../hooks/useAchievement'
 import { Link } from '@tanstack/react-router'
 import { CardBody, CardContainer, CardItem } from '../ui/3d-card'
+import { getPdfEmbedUrl } from '../admin/project/utils'
 
 export default function WorkCertificates() {
     const { ref, progress } = useSectionProgress()
@@ -88,13 +89,23 @@ export default function WorkCertificates() {
                                                 {cert.issuer} • {cert.issueDate}
                                             </CardItem>
                                             <CardItem translateZ="100" className="w-full mt-6 rounded-2xl overflow-hidden border border-[var(--border)]/50 shadow-xl group-hover/card:shadow-amber-500/20">
-                                                <img
-                                                    src={cert.image}
-                                                    height="1000"
-                                                    width="1000"
-                                                    className="h-48 w-full object-cover transition-transform duration-700 group-hover/card:scale-110"
-                                                    alt={cert.title}
-                                                />
+                                                {cert.image?.toLowerCase().endsWith(".pdf") || cert.image?.includes(".pdf") ? (
+                                                    <div className="h-48 w-full overflow-hidden bg-white relative">
+                                                        <iframe
+                                                            src={getPdfEmbedUrl(cert.image || "")}
+                                                            title={cert.title}
+                                                            className="w-[125%] h-[135%] -mt-[15%] -ml-[12.5%] border-none pointer-events-none select-none"
+                                                        />
+                                                    </div>
+                                                ) : (
+                                                    <img
+                                                        src={cert.image}
+                                                        height="1000"
+                                                        width="1000"
+                                                        className="h-48 w-full object-cover transition-transform duration-700 group-hover/card:scale-110"
+                                                        alt={cert.title}
+                                                    />
+                                                )}
                                             </CardItem>
                                             <div className="flex justify-between items-center mt-auto pt-8">
                                                 <CardItem

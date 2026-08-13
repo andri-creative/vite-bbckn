@@ -5,6 +5,7 @@ import { pdfItems } from "@/data/certificates";
 import { usePdfPageCount } from "@/hooks/usePdfPageCount";
 import { useAchievementById } from "@/hooks/useAchievement";
 import { motion, AnimatePresence } from "motion/react";
+import { getPdfEmbedUrl } from "@/components/admin/project/utils";
 
 interface DetailCertiProps {
   slug: string;
@@ -228,7 +229,7 @@ export default function DetailCerti({ slug }: DetailCertiProps) {
                   >
                     {isPdf ? (
                       <iframe
-                        src={`${item.certificateImage}#page=${pageNum}&toolbar=0&navpanes=0&scrollbar=0&view=Fit`}
+                        src={getPdfEmbedUrl(item.certificateImage || "")}
                         title={`${item.certificateTitle} - Page ${pageNum}`}
                         className="w-full h-full border-none pointer-events-none"
                       />
@@ -258,7 +259,7 @@ export default function DetailCerti({ slug }: DetailCertiProps) {
                 </button>
 
                 <a
-                  href={item.certificateImage}
+                  href={isPdf ? getPdfEmbedUrl(item.certificateImage || "") : item.certificateImage}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full py-3.5 rounded-2xl bg-[var(--accent-bg)]/80 hover:bg-[var(--accent-bg)] border border-[var(--border)] text-[var(--text-h)] text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all hover:border-[var(--accent)]"
@@ -306,7 +307,7 @@ export default function DetailCerti({ slug }: DetailCertiProps) {
             <div className="flex-1 w-full max-w-7xl mx-auto pt-4 overflow-hidden rounded-2xl">
               {isPdf ? (
                 <iframe
-                  src={`${item.certificateImage}#toolbar=1&navpanes=1`}
+                  src={getPdfEmbedUrl(item.certificateImage || "")}
                   title={item.certificateTitle}
                   className="w-full h-full border-none rounded-xl bg-neutral-900"
                 />

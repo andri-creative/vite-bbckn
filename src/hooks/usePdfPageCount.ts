@@ -8,7 +8,11 @@ export function usePdfPageCount(pdfUrl: string): number {
   const [numPages, setNumPages] = useState<number>(1);
 
   useEffect(() => {
-    if (!pdfUrl) return;
+    // Skip background fetch for external HTTP/HTTPS links (e.g. Box.com, Drive)
+    // to prevent background fetch from triggering browser auto-downloads.
+    if (!pdfUrl || pdfUrl.startsWith("http://") || pdfUrl.startsWith("https://")) {
+      return;
+    }
 
     let isMounted = true;
     fetch(pdfUrl)

@@ -170,8 +170,8 @@ export default function DetailCerti({ slug }: DetailCertiProps) {
                   Credential Description
                 </h2>
                 <div
-                  className="text-sm sm:text-base leading-relaxed text-[var(--text)] opacity-85 prose prose-invert max-w-none pt-2"
-                  dangerouslySetInnerHTML={{ __html: item.credentialDescription }}
+                  className="text-sm sm:text-base leading-relaxed text-[var(--text)] opacity-85 prose prose-invert max-w-none pt-2 rich-text-content"
+                  dangerouslySetInnerHTML={{ __html: item.credentialDescription || "<p>No description available.</p>" }}
                 />
               </div>
 

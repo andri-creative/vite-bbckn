@@ -30,8 +30,8 @@ export default function Hero({ onScrollDown }: HeroProps) {
                 {/* Waving Badge Container */}
                 <motion.div 
                     className="relative mb-8 select-none pointer-events-none"
-                    initial={{ y: 20, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
+                    initial={{ y: 20 }}
+                    animate={{ y: 0 }}
                     transition={{ duration: 0.8, ease: "easeOut" }}
                     style={{ y: badgeY, opacity: badgeOpacity }}
                 >
@@ -84,8 +84,8 @@ export default function Hero({ onScrollDown }: HeroProps) {
                 {/* Main Heading: I'm Andri, */}
                 <motion.h1 
                     className="text-6xl sm:text-7xl font-extrabold tracking-tight text-[var(--text-h)] mb-4 sm:mb-6 leading-none"
-                    initial={{ y: 20, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
+                    initial={{ y: 20 }}
+                    animate={{ y: 0 }}
                     transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
                     style={{ y: titleY, opacity: titleOpacity }}
                 >
@@ -95,8 +95,8 @@ export default function Hero({ onScrollDown }: HeroProps) {
                 {/* Subtitle Outlined Text (Middle is Transparent) with Sparkle */}
                 <motion.div 
                     className="mt-4 sm:mt-6"
-                    initial={{ y: 20, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
+                    initial={{ y: 20 }}
+                    animate={{ y: 0 }}
                     transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
                     style={{ y: subtitleY, opacity: subtitleOpacity }}
                 >
@@ -125,8 +125,8 @@ export default function Hero({ onScrollDown }: HeroProps) {
                 onClick={onScrollDown}
                 className="absolute bottom-6 left-1/2 flex flex-col items-center gap-1 cursor-pointer text-[var(--text)] hover:text-[var(--accent)] transition-all duration-300 z-20 pointer-events-auto bg-transparent border-none"
                 aria-label="Scroll Down"
-                initial={{ opacity: 0, x: "-50%" }}
-                animate={{ opacity: 1, x: "-50%" }}
+                initial={{ x: "-50%" }}
+                animate={{ x: "-50%" }}
                 transition={{ duration: 1, delay: 0.5 }}
                 style={{ opacity: badgeOpacity }}
             >

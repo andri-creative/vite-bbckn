@@ -3,13 +3,12 @@ import { Link, useLocation } from '@tanstack/react-router';
 import { Icon } from '@iconify/react';
 
 const NAV_ITEMS = [
-    { label: 'Dashboard', to: '/admin/dashboard' },
     { label: 'Bio', to: '/admin/bio' },
-    { label: 'Gallery', to: '/admin/galely' },
+    { label: 'Gallery', to: '/admin/gallery' },
     { label: 'Tools', to: '/admin/tools' },
     { label: 'Projects', to: '/admin/project' },
     { label: 'Experience', to: '/admin/experience' },
-    { label: 'Settings', to: '/admin/settings' },
+    { label: 'Certificates', to: '/admin/certificate' },
 ];
 
 interface AdminNavbarProps {

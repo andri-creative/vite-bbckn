@@ -1,4 +1,5 @@
 import { Icon } from '@iconify/react'
+import { Link } from '@tanstack/react-router'
 import { motion, useMotionValue, useTransform } from 'motion/react'
 import { useRef, useEffect } from 'react'
 import { useExperience } from '../hooks/useExperience'
@@ -112,10 +113,10 @@ export default function Experience() {
                 </div>
 
                 <motion.div className="flex justify-center mt-10" style={{ opacity }}>
-                    <a href="/about#experience" className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent)] hover:opacity-80 transition-opacity no-underline">
+                    <Link to="/about" hash="experience" className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent)] hover:opacity-80 transition-opacity no-underline">
                         View full experience
                         <Icon icon="ph:arrow-right-bold" className="w-4 h-4" />
-                    </a>
+                    </Link>
                 </motion.div>
             </div>
         </section>

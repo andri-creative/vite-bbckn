@@ -1,18 +1,19 @@
 import { Icon } from '@iconify/react'
 import { motion, AnimatePresence } from 'motion/react'
 import { useState } from 'react'
+import { SITE, SOCIAL_LINKS } from '../data/site'
 
-const MY_EMAIL = 'andri.dev.code@gmail.com'
+const MY_EMAIL = SITE.email
 
-const SOCIALS = [
-    { icon: 'ph:github-logo-fill', link: 'https://github.com', label: 'GitHub' },
-    { icon: 'ph:linkedin-logo-fill', link: 'https://linkedin.com', label: 'LinkedIn' },
-    { icon: 'ph:instagram-logo-fill', link: 'https://instagram.com', label: 'Instagram' },
-]
+const SOCIALS = SOCIAL_LINKS.map(social => ({
+    icon: social.icon,
+    link: social.href,
+    label: social.label,
+}))
 
 const CONTACT_INFO = [
     { icon: 'ph:envelope-duotone', label: 'Email', value: MY_EMAIL, href: `mailto:${MY_EMAIL}` },
-    { icon: 'ph:map-pin-duotone', label: 'Location', value: 'Jakarta, Indonesia', href: null },
+    { icon: 'ph:map-pin-duotone', label: 'Location', value: SITE.location, href: null },
     { icon: 'ph:clock-duotone', label: 'Response Time', value: 'Within 24 hours', href: null },
 ]
 

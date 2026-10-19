@@ -1,7 +1,15 @@
 import { createFileRoute, redirect } from '@tanstack/react-router'
 import AdminLayout from '../layouts/AdminLayout'
+import { buildSeo } from '../lib/seo'
 
 export const Route = createFileRoute('/admin')({
+    head: () =>
+        buildSeo({
+            title: 'Admin | Andri Creative',
+            description: 'Private administration area for Andri Creative.',
+            path: '/admin',
+            noIndex: true,
+        }),
     beforeLoad: ({ location }) => {
         // Allow unauthenticated access to sign-in page
         if (location.pathname === '/admin/sign-in') return;

@@ -1,4 +1,5 @@
 import { Icon } from '@iconify/react'
+import { Link } from '@tanstack/react-router'
 import { useTools } from '../hooks/tools'
 import { motion, useMotionValue, useTransform } from 'motion/react'
 import { useRef, useEffect } from 'react'
@@ -97,10 +98,10 @@ export default function Skills() {
 
                 {/* View Details */}
                 <div className="flex justify-center mt-auto">
-                    <a href="/about#skills" className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent)] hover:opacity-80 transition-opacity no-underline">
+                    <Link to="/about" hash="skills" className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent)] hover:opacity-80 transition-opacity no-underline">
                         View all skills
                         <Icon icon="ph:arrow-right-bold" className="w-4 h-4" />
-                    </a>
+                    </Link>
                 </div>
             </motion.div>
         </section>

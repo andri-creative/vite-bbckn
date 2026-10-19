@@ -10,17 +10,21 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WorkRouteImport } from './routes/work'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CertificatesRouteImport } from './routes/certificates'
 import { Route as AlbumRouteImport } from './routes/album'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as ProjectSlugRouteImport } from './routes/project.$slug'
 import { Route as CertificateIdRouteImport } from './routes/certificate.$id'
 import { Route as AdminToolsRouteImport } from './routes/admin.tools'
 import { Route as AdminSignInRouteImport } from './routes/admin.sign-in'
 import { Route as AdminProjectRouteImport } from './routes/admin.project'
+import { Route as AdminGalleryRouteImport } from './routes/admin.gallery'
 import { Route as AdminGalelyRouteImport } from './routes/admin.galely'
 import { Route as AdminExperienceRouteImport } from './routes/admin.experience'
 import { Route as AdminCertificateRouteImport } from './routes/admin.certificate'
@@ -29,6 +33,16 @@ import { Route as AdminBioRouteImport } from './routes/admin.bio'
 const WorkRoute = WorkRouteImport.update({
   id: '/work',
   path: '/work',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -61,6 +75,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
 const ProjectSlugRoute = ProjectSlugRouteImport.update({
   id: '/project/$slug',
   path: '/project/$slug',
@@ -84,6 +103,11 @@ const AdminSignInRoute = AdminSignInRouteImport.update({
 const AdminProjectRoute = AdminProjectRouteImport.update({
   id: '/project',
   path: '/project',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminGalleryRoute = AdminGalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminGalelyRoute = AdminGalelyRouteImport.update({
@@ -114,34 +138,41 @@ export interface FileRoutesByFullPath {
   '/album': typeof AlbumRoute
   '/certificates': typeof CertificatesRoute
   '/contact': typeof ContactRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/work': typeof WorkRoute
   '/admin/bio': typeof AdminBioRoute
   '/admin/certificate': typeof AdminCertificateRoute
   '/admin/experience': typeof AdminExperienceRoute
   '/admin/galely': typeof AdminGalelyRoute
+  '/admin/gallery': typeof AdminGalleryRoute
   '/admin/project': typeof AdminProjectRoute
   '/admin/sign-in': typeof AdminSignInRoute
   '/admin/tools': typeof AdminToolsRoute
   '/certificate/$id': typeof CertificateIdRoute
   '/project/$slug': typeof ProjectSlugRoute
+  '/admin/': typeof AdminIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/admin': typeof AdminRouteWithChildren
   '/album': typeof AlbumRoute
   '/certificates': typeof CertificatesRoute
   '/contact': typeof ContactRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/work': typeof WorkRoute
   '/admin/bio': typeof AdminBioRoute
   '/admin/certificate': typeof AdminCertificateRoute
   '/admin/experience': typeof AdminExperienceRoute
   '/admin/galely': typeof AdminGalelyRoute
+  '/admin/gallery': typeof AdminGalleryRoute
   '/admin/project': typeof AdminProjectRoute
   '/admin/sign-in': typeof AdminSignInRoute
   '/admin/tools': typeof AdminToolsRoute
   '/certificate/$id': typeof CertificateIdRoute
   '/project/$slug': typeof ProjectSlugRoute
+  '/admin': typeof AdminIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -151,16 +182,20 @@ export interface FileRoutesById {
   '/album': typeof AlbumRoute
   '/certificates': typeof CertificatesRoute
   '/contact': typeof ContactRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/work': typeof WorkRoute
   '/admin/bio': typeof AdminBioRoute
   '/admin/certificate': typeof AdminCertificateRoute
   '/admin/experience': typeof AdminExperienceRoute
   '/admin/galely': typeof AdminGalelyRoute
+  '/admin/gallery': typeof AdminGalleryRoute
   '/admin/project': typeof AdminProjectRoute
   '/admin/sign-in': typeof AdminSignInRoute
   '/admin/tools': typeof AdminToolsRoute
   '/certificate/$id': typeof CertificateIdRoute
   '/project/$slug': typeof ProjectSlugRoute
+  '/admin/': typeof AdminIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -171,34 +206,41 @@ export interface FileRouteTypes {
     | '/album'
     | '/certificates'
     | '/contact'
+    | '/privacy'
+    | '/terms'
     | '/work'
     | '/admin/bio'
     | '/admin/certificate'
     | '/admin/experience'
     | '/admin/galely'
+    | '/admin/gallery'
     | '/admin/project'
     | '/admin/sign-in'
     | '/admin/tools'
     | '/certificate/$id'
     | '/project/$slug'
+    | '/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
-    | '/admin'
     | '/album'
     | '/certificates'
     | '/contact'
+    | '/privacy'
+    | '/terms'
     | '/work'
     | '/admin/bio'
     | '/admin/certificate'
     | '/admin/experience'
     | '/admin/galely'
+    | '/admin/gallery'
     | '/admin/project'
     | '/admin/sign-in'
     | '/admin/tools'
     | '/certificate/$id'
     | '/project/$slug'
+    | '/admin'
   id:
     | '__root__'
     | '/'
@@ -207,16 +249,20 @@ export interface FileRouteTypes {
     | '/album'
     | '/certificates'
     | '/contact'
+    | '/privacy'
+    | '/terms'
     | '/work'
     | '/admin/bio'
     | '/admin/certificate'
     | '/admin/experience'
     | '/admin/galely'
+    | '/admin/gallery'
     | '/admin/project'
     | '/admin/sign-in'
     | '/admin/tools'
     | '/certificate/$id'
     | '/project/$slug'
+    | '/admin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -226,6 +272,8 @@ export interface RootRouteChildren {
   AlbumRoute: typeof AlbumRoute
   CertificatesRoute: typeof CertificatesRoute
   ContactRoute: typeof ContactRoute
+  PrivacyRoute: typeof PrivacyRoute
+  TermsRoute: typeof TermsRoute
   WorkRoute: typeof WorkRoute
   CertificateIdRoute: typeof CertificateIdRoute
   ProjectSlugRoute: typeof ProjectSlugRoute
@@ -238,6 +286,20 @@ declare module '@tanstack/react-router' {
       path: '/work'
       fullPath: '/work'
       preLoaderRoute: typeof WorkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -282,6 +344,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/project/$slug': {
       id: '/project/$slug'
       path: '/project/$slug'
@@ -315,6 +384,13 @@ declare module '@tanstack/react-router' {
       path: '/project'
       fullPath: '/admin/project'
       preLoaderRoute: typeof AdminProjectRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/gallery': {
+      id: '/admin/gallery'
+      path: '/gallery'
+      fullPath: '/admin/gallery'
+      preLoaderRoute: typeof AdminGalleryRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/galely': {
@@ -353,9 +429,11 @@ interface AdminRouteChildren {
   AdminCertificateRoute: typeof AdminCertificateRoute
   AdminExperienceRoute: typeof AdminExperienceRoute
   AdminGalelyRoute: typeof AdminGalelyRoute
+  AdminGalleryRoute: typeof AdminGalleryRoute
   AdminProjectRoute: typeof AdminProjectRoute
   AdminSignInRoute: typeof AdminSignInRoute
   AdminToolsRoute: typeof AdminToolsRoute
+  AdminIndexRoute: typeof AdminIndexRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
@@ -363,9 +441,11 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminCertificateRoute: AdminCertificateRoute,
   AdminExperienceRoute: AdminExperienceRoute,
   AdminGalelyRoute: AdminGalelyRoute,
+  AdminGalleryRoute: AdminGalleryRoute,
   AdminProjectRoute: AdminProjectRoute,
   AdminSignInRoute: AdminSignInRoute,
   AdminToolsRoute: AdminToolsRoute,
+  AdminIndexRoute: AdminIndexRoute,
 }
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
@@ -377,6 +457,8 @@ const rootRouteChildren: RootRouteChildren = {
   AlbumRoute: AlbumRoute,
   CertificatesRoute: CertificatesRoute,
   ContactRoute: ContactRoute,
+  PrivacyRoute: PrivacyRoute,
+  TermsRoute: TermsRoute,
   WorkRoute: WorkRoute,
   CertificateIdRoute: CertificateIdRoute,
   ProjectSlugRoute: ProjectSlugRoute,

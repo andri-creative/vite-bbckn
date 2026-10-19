@@ -10,9 +10,6 @@ export default function AlbumPage() {
     const [lightboxIndex, setLightboxIndex] = useState(-1);
     const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } = useAlbums(20);
 
-
-    console.log(data)
-
     const photos = useMemo(() => {
         if (!data) return [];
         return data.pages.flatMap((page) =>
@@ -57,7 +54,7 @@ export default function AlbumPage() {
                         Album
                     </h1>
                     <p className="text-[var(--text)] opacity-60 text-sm sm:text-base max-w-lg">
-                        {/* TODO: subtitle */}
+                        A collection of moments, events, and behind-the-scenes documentation.
                     </p>
                 </div>
 

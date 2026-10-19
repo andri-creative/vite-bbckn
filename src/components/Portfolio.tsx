@@ -9,6 +9,7 @@ import { LinkedIn } from "./icons/LinkedIn";
 import { Instagram } from "./icons/Instagram";
 import { motion, useMotionValue, useTransform } from "motion/react";
 import { useRef, useEffect } from "react";
+import { SITE } from "../data/site";
 
 function useSectionProgress(ref: React.RefObject<HTMLDivElement | null>) {
   const progress = useMotionValue(0);
@@ -78,7 +79,7 @@ export default function Portfolio() {
                   icon="ph:map-pin-fill"
                   className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[var(--accent)]"
                 />
-                <span>Surabaya, Indonesia 🇮🇩</span>
+                <span>{SITE.location} 🇮🇩</span>
               </div>
               <div className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-3 sm:py-1 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-[10px] sm:text-xs font-semibold text-emerald-400 select-none">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -147,7 +148,7 @@ export default function Portfolio() {
 
             <div className="flex flex-wrap items-center gap-4">
               <a
-                href="mailto:andri@creative.dev"
+                href={`mailto:${SITE.email}`}
                 className="px-6 py-3 rounded-xl bg-[var(--text-h)] hover:bg-[var(--accent)] text-[var(--bg)] font-semibold text-sm transition-all duration-300 hover:-translate-y-0.5 flex items-center gap-2 no-underline"
               >
                 <Icon icon="ph:paper-plane-tilt-fill" className="w-4 h-4" />
@@ -155,21 +156,27 @@ export default function Portfolio() {
               </a>
               <div className="flex items-center gap-3">
                 <a
-                  href="#"
+                  href={SITE.socials.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label="GitHub"
                   className="w-10 h-10 rounded-xl border border-[var(--border)] flex items-center justify-center text-[var(--text-h)] hover:text-[var(--accent)] hover:border-[var(--accent)] bg-[var(--bg)]/40 hover:-translate-y-1 transition-all duration-300"
                 >
                   <GitHub className="w-5 h-5" />
                 </a>
                 <a
-                  href="#"
+                  href={SITE.socials.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label="LinkedIn"
                   className="w-10 h-10 rounded-xl border border-[var(--border)] flex items-center justify-center hover:border-[#0A66C2]/60 bg-[var(--bg)]/40 hover:-translate-y-1 transition-all duration-300"
                 >
                   <LinkedIn className="w-5 h-5" />
                 </a>
                 <a
-                  href="#"
+                  href={SITE.socials.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label="Instagram"
                   className="w-10 h-10 rounded-xl border border-[var(--border)] flex items-center justify-center hover:border-pink-500/60 bg-[var(--bg)]/40 hover:-translate-y-1 transition-all duration-300"
                 >

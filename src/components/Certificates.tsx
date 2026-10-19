@@ -1,4 +1,5 @@
 import { Icon } from '@iconify/react'
+import { Link } from '@tanstack/react-router'
 import { ImagesBadge } from "@/components/ui/images-badge";
 import { useState, useEffect, useRef } from "react";
 import { motion, useMotionValue, useTransform } from 'motion/react'
@@ -89,10 +90,10 @@ export default function Certificates() {
 
                 {/* Footer */}
                 <motion.div className="flex justify-center mt-auto" style={{ opacity }}>
-                    <a href="/about#certificates" className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent)] hover:opacity-80 transition-opacity no-underline">
+                    <Link to="/certificates" className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent)] hover:opacity-80 transition-opacity no-underline">
                         View all certificates
                         <Icon icon="ph:arrow-right-bold" className="w-4 h-4" />
-                    </a>
+                    </Link>
                 </motion.div>
             </div>
         </section>

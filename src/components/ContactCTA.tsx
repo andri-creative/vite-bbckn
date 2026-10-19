@@ -1,9 +1,11 @@
 import { Icon } from '@iconify/react'
+import { Link } from '@tanstack/react-router'
 import { GitHub } from './icons/GitHub'
 import { LinkedIn } from './icons/LinkedIn'
 import { Instagram } from './icons/Instagram'
 import { motion, useMotionValue, useTransform } from 'motion/react'
 import { useRef, useEffect } from 'react'
+import { SITE } from '../data/site'
 
 function useSectionProgress(ref: React.RefObject<HTMLElement | null>) {
     const progress = useMotionValue(0)
@@ -63,19 +65,19 @@ export default function ContactCTA() {
                 {/* CTA Buttons */}
                 <div className="flex flex-wrap items-center justify-center gap-4 mb-12">
                     <a
-                        href="mailto:andri@creative.dev"
+                        href={`mailto:${SITE.email}`}
                         className="px-8 py-3.5 rounded-xl bg-[var(--text-h)] hover:bg-[var(--accent)] text-[var(--bg)] font-bold text-sm transition-all duration-300 hover:-translate-y-0.5 flex items-center gap-2 no-underline shadow-lg hover:shadow-[var(--accent)]/20"
                     >
                         <Icon icon="ph:paper-plane-tilt-fill" className="w-4 h-4" />
                         Send me an email
                     </a>
-                    <a
-                        href="/contact"
+                    <Link
+                        to="/contact"
                         className="px-8 py-3.5 rounded-xl border border-[var(--border)] hover:border-[var(--accent)] text-[var(--text-h)] hover:text-[var(--accent)] font-bold text-sm transition-all duration-300 hover:-translate-y-0.5 flex items-center gap-2 no-underline bg-[var(--bg)]/40"
                     >
                         <Icon icon="ph:chat-circle-text-bold" className="w-4 h-4" />
                         Contact page
-                    </a>
+                    </Link>
                 </div>
 
                 {/* Divider */}
@@ -87,18 +89,29 @@ export default function ContactCTA() {
 
                 {/* Social Links */}
                 <div className="flex items-center gap-4">
-                    <a href="#" aria-label="GitHub" className="group w-12 h-12 rounded-xl border border-[var(--border)] flex items-center justify-center text-[var(--text-h)] hover:text-[var(--accent)] hover:border-[var(--accent)] bg-[var(--bg)]/40 hover:-translate-y-1 transition-all duration-300">
+                    <a href={SITE.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="group w-12 h-12 rounded-xl border border-[var(--border)] flex items-center justify-center text-[var(--text-h)] hover:text-[var(--accent)] hover:border-[var(--accent)] bg-[var(--bg)]/40 hover:-translate-y-1 transition-all duration-300">
                         <GitHub className="w-5 h-5" />
                     </a>
-                    <a href="#" aria-label="LinkedIn" className="group w-12 h-12 rounded-xl border border-[var(--border)] flex items-center justify-center hover:border-[#0A66C2]/60 bg-[var(--bg)]/40 hover:-translate-y-1 transition-all duration-300">
+                    <a href={SITE.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="group w-12 h-12 rounded-xl border border-[var(--border)] flex items-center justify-center hover:border-[#0A66C2]/60 bg-[var(--bg)]/40 hover:-translate-y-1 transition-all duration-300">
                         <LinkedIn className="w-5 h-5" />
                     </a>
-                    <a href="#" aria-label="Instagram" className="group w-12 h-12 rounded-xl border border-[var(--border)] flex items-center justify-center hover:border-pink-500/60 bg-[var(--bg)]/40 hover:-translate-y-1 transition-all duration-300">
+                    <a href={SITE.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="group w-12 h-12 rounded-xl border border-[var(--border)] flex items-center justify-center hover:border-pink-500/60 bg-[var(--bg)]/40 hover:-translate-y-1 transition-all duration-300">
                         <Instagram className="w-5 h-5" />
                     </a>
                 </div>
 
-                <p className="mt-10 text-xs text-[var(--text)] opacity-30 select-none">
+                {/* Legal Links */}
+                <div className="flex items-center gap-3 mt-8 text-[11px]">
+                    <Link to="/privacy" className="no-underline transition-colors hover:text-[var(--accent)]" style={{ color: 'var(--text)', opacity: 0.5 }}>
+                        Privacy Policy
+                    </Link>
+                    <span style={{ color: 'var(--text)', opacity: 0.25 }}>•</span>
+                    <Link to="/terms" className="no-underline transition-colors hover:text-[var(--accent)]" style={{ color: 'var(--text)', opacity: 0.5 }}>
+                        Terms of Service
+                    </Link>
+                </div>
+
+                <p className="mt-6 text-xs text-[var(--text)] opacity-30 select-none">
                     © {new Date().getFullYear()} Andri Creative · Built with React + Vite
                 </p>
             </motion.div>

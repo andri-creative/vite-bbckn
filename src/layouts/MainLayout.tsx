@@ -1,4 +1,4 @@
-import { Outlet, useLocation } from '@tanstack/react-router'
+import { Outlet, useLocation, Link } from '@tanstack/react-router'
 import { Icon } from '@iconify/react'
 import Navbar from './Navbar'
 import FloatingRating from '../components/ui/FloatingRating'
@@ -75,7 +75,27 @@ export default function MainLayout() {
                             (from {ratings?.totalVoters || 0} visitors)
                         </span>
                     </div>
-                    <p className="text-[10px] sm:text-xs text-[var(--text)] opacity-40 font-medium tracking-widest uppercase mt-2">
+
+                    {/* Legal Links */}
+                    <div className="flex items-center gap-3 text-[11px] sm:text-xs mt-2">
+                        <Link
+                            to="/privacy"
+                            className="font-medium tracking-wide no-underline transition-colors duration-200 legal-link"
+                            style={{ color: 'var(--text)', opacity: 0.5 }}
+                        >
+                            Privacy Policy
+                        </Link>
+                        <span style={{ color: 'var(--text)', opacity: 0.25 }}>•</span>
+                        <Link
+                            to="/terms"
+                            className="font-medium tracking-wide no-underline transition-colors duration-200 legal-link"
+                            style={{ color: 'var(--text)', opacity: 0.5 }}
+                        >
+                            Terms of Service
+                        </Link>
+                    </div>
+
+                    <p className="text-[10px] sm:text-xs text-[var(--text)] opacity-40 font-medium tracking-widest uppercase mt-1">
                         &copy; {new Date().getFullYear()} Andri Creative. All rights reserved.
                     </p>
                 </footer>
@@ -84,6 +104,13 @@ export default function MainLayout() {
 
             {/* Bottom nav spacer so content doesn't hide behind it on mobile */}
             <div className="md:hidden" style={{ height: 72 }} />
+
+            <style>{`
+                .legal-link:hover {
+                    color: var(--accent) !important;
+                    opacity: 1 !important;
+                }
+            `}</style>
         </div>
     )
 }

@@ -3,14 +3,12 @@ import { Icon } from '@iconify/react'
 import { useLogout } from '@/hooks/useAuth'
 
 const NAV_ITEMS = [
-    { label: 'Dashboard', icon: 'ph:squares-four-duotone', to: '/admin/dashboard' },
     { label: 'Bio', icon: 'ph:user-circle-duotone', to: '/admin/bio' },
-    { label: 'Gallery', icon: 'ph:images-duotone', to: '/admin/galely' },
+    { label: 'Gallery', icon: 'ph:images-duotone', to: '/admin/gallery' },
     { label: 'Tools', icon: 'ph:wrench-duotone', to: '/admin/tools' },
     { label: 'Projects', icon: 'ph:folder-open-duotone', to: '/admin/project' },
     { label: 'Experience', icon: 'ph:briefcase-duotone', to: '/admin/experience' },
     { label: 'Certificates', icon: 'ph:seal-check-duotone', to: '/admin/certificate' },
-    { label: 'Settings', icon: 'ph:gear-six-duotone', to: '/admin/settings' },
 ]
 
 interface AdminSidebarProps {

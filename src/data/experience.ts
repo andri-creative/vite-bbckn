@@ -35,16 +35,4 @@ export const EXPERIENCES = [
         icon: 'ph:graduation-cap-bold',
         current: false,
     },
-    {
-        role: 'Frontend Developer',
-        company: 'Freelance / Remote',
-        location: 'Remote',
-        period: 'Jun 2022 – Dec 2023',
-        type: 'Freelance',
-        summary: 'Delivered 10+ web projects for clients across various industries.',
-        content: '<p>Specialized in responsive UI design and performance optimization.</p><ul><li>Utilized Next.js SSR/SSG to boost SEO rankings.</li><li>Integrated headless CMS architectures.</li></ul>',
-        tags: ['Next.js', 'TypeScript', 'Tailwind', 'Figma'],
-        icon: 'ph:laptop-bold',
-        current: false,
-    },
 ];

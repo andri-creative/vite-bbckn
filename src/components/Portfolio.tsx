@@ -4,9 +4,7 @@ import ModelViewer from "@root/components/ModelViewer";
 // import { AsciiArt } from './ui/ascii-art'
 // import profileImg from '../assets/01.webp'
 import { Icon } from "@iconify/react";
-import { GitHub } from "./icons/GitHub";
-import { LinkedIn } from "./icons/LinkedIn";
-import { Instagram } from "./icons/Instagram";
+import SocialIconLinks from "./SocialIconLinks";
 import { motion, useMotionValue, useTransform } from "motion/react";
 import { useRef, useEffect } from "react";
 import { SITE } from "../data/site";
@@ -154,35 +152,7 @@ export default function Portfolio() {
                 <Icon icon="ph:paper-plane-tilt-fill" className="w-4 h-4" />
                 <span>Get in touch</span>
               </a>
-              <div className="flex items-center gap-3">
-                <a
-                  href={SITE.socials.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub"
-                  className="w-10 h-10 rounded-xl border border-[var(--border)] flex items-center justify-center text-[var(--text-h)] hover:text-[var(--accent)] hover:border-[var(--accent)] bg-[var(--bg)]/40 hover:-translate-y-1 transition-all duration-300"
-                >
-                  <GitHub className="w-5 h-5" />
-                </a>
-                <a
-                  href={SITE.socials.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  className="w-10 h-10 rounded-xl border border-[var(--border)] flex items-center justify-center hover:border-[#0A66C2]/60 bg-[var(--bg)]/40 hover:-translate-y-1 transition-all duration-300"
-                >
-                  <LinkedIn className="w-5 h-5" />
-                </a>
-                <a
-                  href={SITE.socials.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram"
-                  className="w-10 h-10 rounded-xl border border-[var(--border)] flex items-center justify-center hover:border-pink-500/60 bg-[var(--bg)]/40 hover:-translate-y-1 transition-all duration-300"
-                >
-                  <Instagram className="w-5 h-5" />
-                </a>
-              </div>
+              <SocialIconLinks buttonSizeClass="w-10 h-10" gapClass="gap-3" />
             </div>
           </motion.div>
 

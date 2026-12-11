@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import LegalPageLayout, { type LegalTocItem, type LegalMetaItem } from '../components/legal/LegalPageLayout'
 import LegalSection from '../components/legal/LegalSection'
 import LegalCallout from '../components/legal/LegalCallout'
+import { SITE } from '../data/site'
 
 const TOC_ITEMS: LegalTocItem[] = [
     { id: 'introduction', label: 'Introduction' },
@@ -169,9 +170,9 @@ export default function PrivacyPage() {
                     processing practices, please contact us via:
                 </p>
                 <ul>
-                    <li><strong>Email:</strong> <a href="mailto:andri.dev.code@gmail.com">andri.dev.code@gmail.com</a></li>
+                    <li><strong>Email:</strong> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
                     <li><strong>Contact Form:</strong> Visit the <Link to="/contact" className="no-underline">Contact Page</Link></li>
-                    <li><strong>Location:</strong> Jakarta, Indonesia</li>
+                    <li><strong>Location:</strong> {SITE.location}</li>
                 </ul>
                 <p>Thank you for your trust in Andri Creative.</p>
             </LegalSection>

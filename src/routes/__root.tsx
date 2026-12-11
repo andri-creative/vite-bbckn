@@ -31,7 +31,12 @@ export const Route = createRootRoute({
                         '@type': 'PostalAddress',
                         addressLocality: SITE.location,
                     },
-                    sameAs: [SITE.socials.github, SITE.socials.linkedin, SITE.socials.instagram],
+                    sameAs: [
+                        SITE.socials.github,
+                        SITE.socials.linkedin,
+                        SITE.socials.instagram,
+                        SITE.socials.tiktok,
+                    ].filter(Boolean),
                 },
             },
         ],

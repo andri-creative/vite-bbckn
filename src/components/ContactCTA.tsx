@@ -1,8 +1,6 @@
 import { Icon } from '@iconify/react'
 import { Link } from '@tanstack/react-router'
-import { GitHub } from './icons/GitHub'
-import { LinkedIn } from './icons/LinkedIn'
-import { Instagram } from './icons/Instagram'
+import SocialIconLinks from './SocialIconLinks'
 import { motion, useMotionValue, useTransform } from 'motion/react'
 import { useRef, useEffect } from 'react'
 import { SITE } from '../data/site'
@@ -88,17 +86,7 @@ export default function ContactCTA() {
                 </div>
 
                 {/* Social Links */}
-                <div className="flex items-center gap-4">
-                    <a href={SITE.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="group w-12 h-12 rounded-xl border border-[var(--border)] flex items-center justify-center text-[var(--text-h)] hover:text-[var(--accent)] hover:border-[var(--accent)] bg-[var(--bg)]/40 hover:-translate-y-1 transition-all duration-300">
-                        <GitHub className="w-5 h-5" />
-                    </a>
-                    <a href={SITE.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="group w-12 h-12 rounded-xl border border-[var(--border)] flex items-center justify-center hover:border-[#0A66C2]/60 bg-[var(--bg)]/40 hover:-translate-y-1 transition-all duration-300">
-                        <LinkedIn className="w-5 h-5" />
-                    </a>
-                    <a href={SITE.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="group w-12 h-12 rounded-xl border border-[var(--border)] flex items-center justify-center hover:border-pink-500/60 bg-[var(--bg)]/40 hover:-translate-y-1 transition-all duration-300">
-                        <Instagram className="w-5 h-5" />
-                    </a>
-                </div>
+                <SocialIconLinks buttonSizeClass="w-12 h-12" gapClass="gap-4" />
 
                 {/* Legal Links */}
                 <div className="flex items-center gap-3 mt-8 text-[11px]">

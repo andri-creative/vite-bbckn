@@ -2,6 +2,7 @@ import { Outlet, useLocation, Link } from '@tanstack/react-router'
 import { Icon } from '@iconify/react'
 import Navbar from './Navbar'
 import FloatingRating from '../components/ui/FloatingRating'
+import ScrollProgressBar from '../components/ui/ScrollProgressBar'
 import { useRanting } from '../hooks/useRanting'
 import { useEffect } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
@@ -55,6 +56,7 @@ export default function MainLayout() {
 
     return (
         <div className="flex flex-col min-h-screen">
+            <ScrollProgressBar revealAfterPx={isHomePage ? 80 : 16} />
             <Navbar />
             <main className="flex-1">
                 <Outlet />

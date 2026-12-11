@@ -1,8 +1,9 @@
 import { Icon } from '@iconify/react'
 import { Link } from '@tanstack/react-router'
 import { motion, useMotionValue, useTransform } from 'motion/react'
-import { useRef, useEffect } from 'react'
-import { useExperience } from '../hooks/useExperience'
+import { useRef, useEffect, useMemo } from 'react'
+import { useExperience, toExperienceMilestones } from '../hooks/useExperience'
+import QuantumJourneyTimeline from './ui/QuantumJourneyTimeline'
 
 function useSectionProgress(ref: React.RefObject<HTMLElement | null>) {
     const progress = useMotionValue(0)
@@ -32,18 +33,19 @@ export default function Experience() {
 
     const opacity = useTransform(progress, [0, 0.2, 0.8, 1], [0, 1, 1, 0])
     const headerY = useTransform(progress, [0, 0.25, 0.75, 1], [50, 0, 0, -50])
-    const xEven = useTransform(progress, [0, 0.25, 0.75, 1], [-80, 0, 0, -80])
-    const xOdd = useTransform(progress, [0, 0.25, 0.75, 1], [80, 0, 0, 80])
+
+    const timelineItems = useMemo(() => toExperienceMilestones(experiences), [experiences])
 
     return (
         <section ref={sectionRef} className="relative bg-[var(--bg)] border-t border-[var(--border)] px-6 py-20 flex flex-col justify-center items-center z-10 overflow-hidden w-full min-h-screen">
             <div className="absolute top-1/2 left-0 w-[300px] h-[300px] bg-emerald-500/5 rounded-full blur-[100px] pointer-events-none" />
+            <div className="absolute top-1/3 right-0 w-[280px] h-[280px] bg-cyan-500/5 rounded-full blur-[110px] pointer-events-none" />
 
             <div className="max-w-6xl w-full relative z-10">
 
                 {/* Header */}
                 <motion.div
-                    className="flex flex-col items-center text-center mb-12"
+                    className="flex flex-col items-center text-center mb-14"
                     style={{ opacity, y: headerY }}
                 >
                     <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--accent-bg)] text-[var(--accent)] text-xs font-semibold tracking-wider uppercase mb-4 select-none">
@@ -58,61 +60,37 @@ export default function Experience() {
                     </p>
                 </motion.div>
 
-                {/* Timeline */}
-                <div className="relative">
-                    <div className="absolute left-[18px] sm:left-1/2 top-0 bottom-0 w-px bg-[var(--border)] sm:-translate-x-px" />
-                    <div className="flex flex-col gap-8">
-                        {experiences.map((exp: any, i: number) => {
-                            const isEven = i % 2 === 0
-                            
-                            return (
-                                <motion.div
-                                    key={exp._id || i}
-                                    className={`relative flex gap-6 sm:gap-0 ${isEven ? 'sm:flex-row' : 'sm:flex-row-reverse'}`}
-                                    style={{
-                                        opacity,
-                                        x: isEven ? xEven : xOdd
-                                    }}
-                                >
-                                    {/* Dot */}
-                                    <div className={`absolute left-0 sm:left-1/2 sm:-translate-x-1/2 w-9 h-9 rounded-full flex items-center justify-center border-2 z-10 shrink-0 transition-colors duration-300 ${exp.current ? 'border-[var(--accent)] bg-[var(--accent-bg)]' : 'border-[var(--border)] bg-[var(--bg)]'}`}>
-                                        <Icon icon={exp.icon || "ph:briefcase-bold"} className={`w-4 h-4 ${exp.current ? 'text-[var(--accent)]' : 'text-[var(--text)]'}`} />
-                                    </div>
+                {/* Quantum Path Interactive Timeline */}
+                <QuantumJourneyTimeline
+                    items={timelineItems}
+                    renderCard={(exp) => (
+                        <div className="group p-5 sm:p-6 rounded-2xl border border-[var(--border)] bg-[var(--bg)]/45 backdrop-blur-md hover:border-[var(--accent-gold)]/50 hover:bg-[var(--accent-bg)]/25 hover:-translate-y-1 transition-all duration-300 shadow-sm">
+                            <div className="flex items-start justify-between gap-2 mb-2">
+                                <div>
+                                    <h3 className="font-bold text-[var(--text-h)] text-base leading-tight">{exp.position}</h3>
+                                    <p className="text-[var(--accent)] text-sm font-semibold">{exp.companyName}</p>
+                                </div>
+                                <span className={`shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full border ${exp.current ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400' : 'border-[var(--border)] text-[var(--text)] opacity-60'}`}>
+                                    {exp.type}
+                                </span>
+                            </div>
+                            <div className="flex items-center gap-1.5 text-xs text-[var(--text)] opacity-60 mb-3">
+                                <Icon icon="ph:calendar-blank" className="w-3.5 h-3.5" />
+                                {exp.period}
+                            </div>
+                            <p className="text-[var(--text)] opacity-75 text-sm leading-relaxed mb-3">{exp.summary}</p>
+                            <div className="flex flex-wrap gap-1.5">
+                                {exp.responsibilities?.map((tag) => (
+                                    <span key={tag} className="px-2 py-0.5 rounded-md bg-[var(--bg)]/60 border border-[var(--border)] text-[var(--text)] text-[10px] font-semibold">
+                                        {tag}
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+                />
 
-                                    {/* Card */}
-                                    <div className={`ml-14 sm:ml-0 sm:w-[calc(50%-2.5rem)] ${isEven ? 'sm:pr-8' : 'sm:pl-8'}`}>
-                                        <div className="group p-5 rounded-2xl border border-[var(--border)] bg-[var(--bg)]/40 backdrop-blur-md hover:border-[var(--accent)]/40 hover:bg-[var(--accent-bg)]/30 transition-all duration-300">
-                                            <div className="flex items-start justify-between gap-2 mb-2">
-                                                <div>
-                                                    <h3 className="font-bold text-[var(--text-h)] text-base leading-tight">{exp.position}</h3>
-                                                    <p className="text-[var(--accent)] text-sm font-semibold">{exp.companyName}</p>
-                                                </div>
-                                                <span className={`shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full border ${exp.current ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400' : 'border-[var(--border)] text-[var(--text)] opacity-60'}`}>
-                                                    {exp.type}
-                                                </span>
-                                            </div>
-                                            <div className="flex items-center gap-1.5 text-xs text-[var(--text)] opacity-60 mb-3">
-                                                <Icon icon="ph:calendar-blank" className="w-3.5 h-3.5" />
-                                                {exp.period}
-                                            </div>
-                                            <p className="text-[var(--text)] opacity-75 text-sm leading-relaxed mb-3">{exp.summary}</p>
-                                            <div className="flex flex-wrap gap-1.5">
-                                                {exp.responsibilities?.map((tag: string) => (
-                                                    <span key={tag} className="px-2 py-0.5 rounded-md bg-[var(--bg)]/60 border border-[var(--border)] text-[var(--text)] text-[10px] font-semibold">
-                                                        {tag}
-                                                    </span>
-                                                ))}
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div className="hidden sm:block sm:w-[calc(50%-2.5rem)]" />
-                                </motion.div>
-                            )
-                        })}
-                    </div>
-                </div>
-
-                <motion.div className="flex justify-center mt-10" style={{ opacity }}>
+                <motion.div className="flex justify-center mt-12" style={{ opacity }}>
                     <Link to="/about" hash="experience" className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent)] hover:opacity-80 transition-opacity no-underline">
                         View full experience
                         <Icon icon="ph:arrow-right-bold" className="w-4 h-4" />

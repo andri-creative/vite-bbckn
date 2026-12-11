@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import LegalPageLayout, { type LegalTocItem, type LegalMetaItem } from '../components/legal/LegalPageLayout'
 import LegalSection from '../components/legal/LegalSection'
 import LegalCallout from '../components/legal/LegalCallout'
+import { SITE } from '../data/site'
 
 const TOC_ITEMS: LegalTocItem[] = [
     { id: 'acceptance', label: 'Acceptance of Terms' },
@@ -197,7 +198,7 @@ export default function TermsPage() {
                     contact:
                 </p>
                 <ul>
-                    <li><strong>Official Email:</strong> <a href="mailto:andri.dev.code@gmail.com">andri.dev.code@gmail.com</a></li>
+                    <li><strong>Official Email:</strong> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
                     <li><strong>Communication Form:</strong> <Link to="/contact" className="no-underline">Contact Page</Link></li>
                     <li><strong>Domicile Address:</strong> South Jakarta, DKI Jakarta, Indonesia</li>
                 </ul>

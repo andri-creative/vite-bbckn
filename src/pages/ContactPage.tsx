@@ -11,8 +11,25 @@ const SOCIALS = SOCIAL_LINKS.map(social => ({
     label: social.label,
 }))
 
-const CONTACT_INFO = [
+interface ContactInfoItem {
+    icon: string
+    label: string
+    value: string
+    href: string | null
+    external?: boolean
+}
+
+const CONTACT_INFO: ContactInfoItem[] = [
     { icon: 'ph:envelope-duotone', label: 'Email', value: MY_EMAIL, href: `mailto:${MY_EMAIL}` },
+    ...(SITE.whatsapp.url
+        ? [{
+            icon: 'ph:whatsapp-logo-duotone',
+            label: 'WhatsApp',
+            value: SITE.whatsapp.display,
+            href: SITE.whatsapp.url,
+            external: true,
+        }]
+        : []),
     { icon: 'ph:map-pin-duotone', label: 'Location', value: SITE.location, href: null },
     { icon: 'ph:clock-duotone', label: 'Response Time', value: 'Within 24 hours', href: null },
 ]
@@ -245,15 +262,15 @@ export default function ContactPage() {
                                 >
                                     Follow Me
                                 </span>
-                                <div className="flex gap-2">
+                                <div className="flex flex-wrap gap-2">
                                     {SOCIALS.map(s => (
                                         <a
                                             key={s.label}
                                             href={s.link}
                                             target="_blank"
-                                            rel="noreferrer"
+                                            rel="noopener noreferrer"
                                             title={s.label}
-                                            className="social-icon-btn flex-1 py-2.5 rounded-[10px] flex flex-col items-center justify-center gap-1.5 no-underline transition-all duration-200"
+                                            className="social-icon-btn min-w-[64px] flex-1 py-2.5 rounded-[10px] flex flex-col items-center justify-center gap-1.5 no-underline transition-all duration-200"
                                             style={{
                                                 border: '1px solid var(--border)',
                                                 background: 'var(--bg)',
@@ -459,7 +476,7 @@ export default function ContactPage() {
 }
 
 /* ─── Contact Item ─── */
-function ContactItem({ item }: { item: typeof CONTACT_INFO[0] }) {
+function ContactItem({ item }: { item: ContactInfoItem }) {
     const inner = (
         <div
             className={`flex items-center gap-3 px-3 py-2.5 rounded-[10px] transition-all duration-200 ${item.href ? 'contact-item-link cursor-pointer' : 'cursor-default'}`}
@@ -486,6 +503,12 @@ function ContactItem({ item }: { item: typeof CONTACT_INFO[0] }) {
     )
 
     return item.href ? (
-        <a href={item.href} className="no-underline">{inner}</a>
+        <a
+            href={item.href}
+            {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            className="no-underline"
+        >
+            {inner}
+        </a>
     ) : inner
 }

@@ -57,7 +57,7 @@ export default function ContactCTA() {
                 </h2>
 
                 <p className="text-[var(--text)] opacity-70 text-base sm:text-lg leading-relaxed mb-10 max-w-xl">
-                    Whether you have a project in mind, need a collaborator, or just want to say hi — my inbox is always open.
+                    Whether you have a project in mind, need a collaborator, or just want to say hi. My inbox is always open.
                 </p>
 
                 {/* CTA Buttons */}

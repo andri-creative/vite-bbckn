@@ -6,7 +6,7 @@ export const Route = createFileRoute('/about')({
     head: () =>
         buildSeo({
             title: 'About | Andri Creative',
-            description: 'Get to know Andrianto — background, skills, education, publications, and professional experience.',
+            description: 'Get to know Andrianto: background, skills, education, publications, and professional experience.',
             path: '/about',
         }),
     component: About,

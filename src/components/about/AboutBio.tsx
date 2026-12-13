@@ -1,5 +1,4 @@
-// @ts-expect-error – ProfileCard is a JS component without type declarations
-import ProfileCard from '@root/components/ProfileCard'
+import LanyardBadge from '../ui/lanyard-badge'
 import { Icon } from '@iconify/react'
 import { motion, useTransform } from 'motion/react'
 import { useSectionProgress } from '../../hooks/useSectionProgress'
@@ -106,7 +105,7 @@ export default function AboutBio() {
                             </p>
                             <p>
                                 I thrive in collaborative environments, am detail-oriented and adaptable,
-                                and committed to continuous learning — delivering high-performance applications
+                                and committed to continuous learning, delivering high-performance applications
                                 that create meaningful impact.
                             </p>
                         </div>
@@ -131,23 +130,23 @@ export default function AboutBio() {
                     >
                         {/* Scale wrapper — shrinks card to fit column without changing card UI */}
                         <div style={{
-                            transform: 'scale(0.78)',
-                            transformOrigin: 'top center',
                             width: '100%',
                             display: 'flex',
                             justifyContent: 'center',
                         }}>
-                            <ProfileCard
+                            <LanyardBadge
                                 name="Andrianto"
-                                title="Full-Stack Developer"
-                                avatarUrl={profileImg}
-                                showUserInfo={false}
-                                enableTilt={true}
-                                enableMobileTilt={false}
-                                behindGlowColor="rgba(16, 185, 129, 0.5)"
-                                behindGlowEnabled={true}
-                                innerGradient="linear-gradient(145deg, rgba(16, 185, 129, 0.2) 0%, rgba(4, 120, 87, 0.4) 100%)"
-                                iconUrl="/assets/code-pattern.svg"
+                                role="Full-Stack Developer"
+                                title="Andri Creative"
+                                subtitle="Portfolio 2026"
+                                photoUrl={profileImg}
+                                strapText="ANDRI CREATIVE · DEV"
+                                strapLabel="★"
+                                strapColor="#0f766e"
+                                inkColor="#5eead4"
+                                cardColor="#0f172a"
+                                flipButton={true}
+                                height="560px"
                             />
                         </div>
                     </motion.div>

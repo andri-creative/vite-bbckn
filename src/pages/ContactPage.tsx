@@ -219,7 +219,7 @@ export default function ContactPage() {
                         className="text-[15px] max-w-[460px] mx-auto leading-[1.7]"
                         style={{ color: 'var(--text)', opacity: 0.6 }}
                     >
-                        Have a project in mind or just want to connect? Drop me a message — I'll get back to you within 24 hours.
+                        Have a project in mind or just want to connect? Drop me a message and I'll get back to you within 24 hours.
                     </p>
                 </motion.div>
 

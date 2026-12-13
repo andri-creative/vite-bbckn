@@ -1,14 +1,24 @@
-// @ts-expect-error – ModelViewer is a JS component without type declarations
-import ModelViewer from "@root/components/ModelViewer";
-// To restore AsciiArt: re-add these two imports and uncomment the JSX block below
-// import { AsciiArt } from './ui/ascii-art'
-// import profileImg from '../assets/01.webp'
 import { Icon } from "@iconify/react";
 import SocialIconLinks from "./SocialIconLinks";
 import { GlowingEdgeCard } from "./ui/GlowingEdge";
 import { motion, useMotionValue, useTransform } from "motion/react";
 import { useRef, useEffect } from "react";
 import { SITE } from "../data/site";
+import { OrbitGallery } from "./ui/orbit-gallery";
+
+// 8 orbit items — a photo ring that slowly turns around the centre label.
+// Hover lifts a card, click glides it to the middle; click away / Escape sends it home.
+// `photo` is a local path under public/assets/img/.
+const ORBIT_ITEMS = [
+  { name: "Digital Architecture", note: "Membangun sistem digital", photo: "/assets/img/01.jpeg" },
+  { name: "Creative Interface", note: "Kreativitas UI/UX", photo: "/assets/img/02.jpeg" },
+  { name: "Connected Systems", note: "Integrasi teknologi", photo: "/assets/img/03.jpeg" },
+  { name: "Automation", note: "Solusi otomatisasi", photo: "/assets/img/04.jpeg" },
+  { name: "Data & Intelligence", note: "Eksplorasi data dan AI", photo: "/assets/img/05.jpeg" },
+  { name: "Infrastructure", note: "Membangun infrastruktur", photo: "/assets/img/06.jpeg" },
+  { name: "Problem Solving", note: "Memecahkan masalah", photo: "/assets/img/07.jpeg" },
+  { name: "Innovation", note: "Eksplorasi ide baru", photo: "/assets/img/08.jpeg" },
+];
 
 function useSectionProgress(ref: React.RefObject<HTMLDivElement | null>) {
   const progress = useMotionValue(0);
@@ -103,7 +113,7 @@ export default function Portfolio() {
               <span className="text-[var(--accent)] font-semibold">
                 Next.js
               </span>{" "}
-              — building applications that balance efficient back-end logic with
+              to build applications that balance efficient back-end logic with
               clean and engaging front-end design.
             </p>
             <p className="text-[var(--text)] opacity-75 leading-relaxed text-sm sm:text-base mb-8">
@@ -127,7 +137,7 @@ export default function Portfolio() {
                   Fullstack Code
                 </h3>
                 <p className="text-[10px] sm:text-xs text-[var(--text)] opacity-80 leading-relaxed">
-                  Laravel, React.js, Express.js & Next.js — robust APIs to fast
+                  Laravel, React.js, Express.js & Next.js for robust APIs and fast
                   UIs.
                 </p>
               </GlowingEdgeCard>
@@ -165,33 +175,18 @@ export default function Portfolio() {
 
           {/* Right Column — enter from right, exit to right */}
           <motion.div
-            className="lg:col-span-6 flex items-center justify-center w-full"
+            className="lg:col-span-6 flex flex-col items-center justify-center w-full"
             style={{ x: rightX, opacity }}
           >
-            {/* Square container — aspect-ratio keeps height = width */}
-            <div
-              className="w-full relative rounded-2xl overflow-hidden"
-              style={{ aspectRatio: "1 / 1", maxHeight: "520px" }}
-            >
-              <ModelViewer
-                url="https://raw.githubusercontent.com/andri-creative/my-model-3D/main/models/view.glb"
-                width={"100%"}
-                height={"100%"}
-                modelXOffset={0}
-                modelYOffset={0}
-                defaultZoom={1.5}
-                minZoomDistance={0.8}
-                maxZoomDistance={6}
-                autoFrame={true}
-                enableMouseParallax={false}
-                enableHoverRotation={false}
-                environmentPreset="forest"
-                fadeIn={true}
-                autoRotate={true}
-                autoRotateSpeed={0.15}
-                showScreenshotButton={false}
-              />
-            </div>
+            {/* Orbit gallery — 10 photos ring, spring physics, click to open */}
+            <OrbitGallery
+              items={ORBIT_ITEMS}
+              title="Andri Creative"
+              className="max-w-[520px]"
+            />
+            <p className="mt-3 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[var(--text)] opacity-50 select-none">
+              Hover to lift · click to open
+            </p>
           </motion.div>
         </div>
       </div>

@@ -103,7 +103,7 @@ const ProfileCardComponent = ({
 
       const stillFar = Math.abs(targetX - currentX) > 0.05 || Math.abs(targetY - currentY) > 0.05;
 
-      if (stillFar || document.hasFocus()) {
+      if (stillFar) {
         rafId = requestAnimationFrame(step);
       } else {
         running = false;
@@ -191,6 +191,7 @@ const ProfileCardComponent = ({
     const shell = shellRef.current;
     if (!shell || !tiltEngine) return;
 
+    // Force reset to center
     tiltEngine.toCenter();
 
     const checkSettle = () => {
@@ -198,6 +199,12 @@ const ProfileCardComponent = ({
       const settled = Math.hypot(tx - x, ty - y) < 0.6;
       if (settled) {
         shell.classList.remove('active');
+        // Ensure rotation vars are cleared
+        const wrap = wrapRef.current;
+        if (wrap) {
+          wrap.style.setProperty('--rotate-x', '0deg');
+          wrap.style.setProperty('--rotate-y', '0deg');
+        }
         leaveRafRef.current = null;
       } else {
         leaveRafRef.current = requestAnimationFrame(checkSettle);
@@ -245,20 +252,37 @@ const ProfileCardComponent = ({
     shell.addEventListener('pointerleave', pointerLeaveHandler);
 
     const handleClick = () => {
-      if (!enableMobileTilt || location.protocol !== 'https:') return;
-      const anyMotion = window.DeviceMotionEvent;
-      if (anyMotion && typeof anyMotion.requestPermission === 'function') {
-        anyMotion
-          .requestPermission()
-          .then(state => {
-            if (state === 'granted') {
-              window.addEventListener('deviceorientation', deviceOrientationHandler);
-            }
-          })
-          .catch(console.error);
-      } else {
-        window.addEventListener('deviceorientation', deviceOrientationHandler);
+      // Mobile tilt permission (only when enabled + HTTPS)
+      if (enableMobileTilt && location.protocol === 'https:') {
+        const anyMotion = window.DeviceMotionEvent;
+        if (anyMotion && typeof anyMotion.requestPermission === 'function') {
+          anyMotion
+            .requestPermission()
+            .then(state => {
+              if (state === 'granted') {
+                window.addEventListener('deviceorientation', deviceOrientationHandler);
+              }
+            })
+            .catch(console.error);
+        } else {
+          window.addEventListener('deviceorientation', deviceOrientationHandler);
+        }
       }
+      // Always reset to center after click to prevent stuck tilt
+      // (on touch devices pointerleave may not fire after a tap)
+      tiltEngine.toCenter();
+      setTimeout(() => {
+        const shell = shellRef.current;
+        if (!shell) return;
+        shell.classList.remove('active');
+        shell.classList.remove('entering');
+        const wrap = wrapRef.current;
+        if (wrap) {
+          wrap.style.setProperty('--rotate-x', '0deg');
+          wrap.style.setProperty('--rotate-y', '0deg');
+        }
+        tiltEngine.toCenter();
+      }, 300);
     };
     shell.addEventListener('click', handleClick);
 

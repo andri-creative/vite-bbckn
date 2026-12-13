@@ -96,8 +96,8 @@ export default function PrivacyPage() {
                     a smooth browsing experience:
                 </p>
                 <ul>
-                    <li><code>theme</code> — Remembers your light or dark mode choice.</li>
-                    <li><code>rating_voted</code> — Prevents duplicate rating votes during a session.</li>
+                    <li><code>theme</code>: Remembers your light or dark mode choice.</li>
+                    <li><code>rating_voted</code>: Prevents duplicate rating votes during a session.</li>
                 </ul>
                 <p>
                     We do <strong>not use</strong> any third-party tracking cookies, Google Analytics, Facebook

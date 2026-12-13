@@ -48,8 +48,8 @@ export default function TermsPage() {
         >
             <LegalSection id="acceptance" index={1} title="Acceptance of Terms">
                 <p>
-                    By accessing, browsing, or otherwise using the <strong>Andri Creative</strong> website —
-                    including any content, features, and services made available on or through it — you
+                    By accessing, browsing, or otherwise using the <strong>Andri Creative</strong> website,
+                    including any content, features, and services made available on or through it, you
                     acknowledge that you have read, understood, and agree to be bound by these Terms of Service.
                 </p>
                 <LegalCallout variant="important">

@@ -64,7 +64,7 @@ export default function Skills() {
                         Skills & Technologies
                     </h2>
                     <p className="text-[var(--text)] opacity-70 text-sm sm:text-base max-w-lg">
-                        Tools and technologies I use to bring ideas to life — from backend APIs to pixel-perfect frontends.
+                        Tools and technologies I use to bring ideas to life, from backend APIs to pixel-perfect frontends.
                     </p>
                 </div>
 

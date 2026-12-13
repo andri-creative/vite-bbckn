@@ -2,6 +2,8 @@ import { Icon } from "@iconify/react";
 import { motion, useTransform } from "motion/react";
 import { useSectionProgress } from "../../hooks/useSectionProgress";
 import { CardBody, CardContainer, CardItem } from "../ui/3d-card";
+import { getGlowingEdgeProps } from "../../hooks/useGlowingEdge";
+import { GlowingEdgeLayers } from "../ui/GlowingEdge";
 import { pdfItems } from "../../data/certificates";
 import { useAchievements } from "../../hooks/useAchievement";
 import { Link } from "@tanstack/react-router";
@@ -90,7 +92,11 @@ export default function WorkCerti() {
 
               return (
                 <CardContainer key={item.id} className="inter-var w-full">
-                  <CardBody className="bg-[var(--accent-bg)]/70 backdrop-blur-xl relative group/card hover:border-amber-500/40 hover:shadow-2xl hover:shadow-amber-500/10 border border-[var(--border)] w-full h-auto rounded-2xl p-4 flex flex-col justify-between transition-all duration-300 gap-3">
+                  <CardBody
+                    {...getGlowingEdgeProps("#f59e0b")}
+                    className="glow-edge-host bg-[var(--accent-bg)]/70 backdrop-blur-xl relative group/card hover:shadow-2xl hover:shadow-amber-500/10 border border-[var(--border)] w-full h-auto rounded-2xl p-4 flex flex-col justify-between transition-all duration-300 gap-3"
+                  >
+                    <GlowingEdgeLayers />
                     {/* Preview Frame (Dynamic for PDF or Image) */}
                     <CardItem translateZ="40" className="w-full">
                       <div className="relative w-full aspect-[1.41/1] rounded-xl overflow-hidden bg-[var(--accent-bg)] border border-[var(--border)] shadow-sm group/banner">

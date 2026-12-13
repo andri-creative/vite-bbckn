@@ -5,6 +5,7 @@ import ModelViewer from "@root/components/ModelViewer";
 // import profileImg from '../assets/01.webp'
 import { Icon } from "@iconify/react";
 import SocialIconLinks from "./SocialIconLinks";
+import { GlowingEdgeCard } from "./ui/GlowingEdge";
 import { motion, useMotionValue, useTransform } from "motion/react";
 import { useRef, useEffect } from "react";
 import { SITE } from "../data/site";
@@ -115,7 +116,10 @@ export default function Portfolio() {
             </p>
 
             <div className="grid grid-cols-2 gap-2 sm:gap-4 w-full mb-6 sm:mb-8">
-              <div className="p-3 sm:p-5 rounded-xl sm:rounded-2xl border border-[var(--border)] bg-[var(--bg)]/30 backdrop-blur-md hover:border-[var(--accent)] hover:bg-[var(--bg)]/50 transition-all duration-300">
+              <GlowingEdgeCard
+                edgeColor="var(--accent)"
+                className="p-3 sm:p-5 rounded-xl sm:rounded-2xl border border-[var(--border)] bg-[var(--bg)]/30 backdrop-blur-md hover:bg-[var(--bg)]/50 transition-all duration-300"
+              >
                 <div className="text-[var(--accent)] mb-2 sm:mb-3">
                   <Icon icon="ph:code-bold" className="w-4 h-4 sm:w-6 sm:h-6" />
                 </div>
@@ -126,8 +130,11 @@ export default function Portfolio() {
                   Laravel, React.js, Express.js & Next.js — robust APIs to fast
                   UIs.
                 </p>
-              </div>
-              <div className="p-3 sm:p-5 rounded-xl sm:rounded-2xl border border-[var(--border)] bg-[var(--bg)]/30 backdrop-blur-md hover:border-[var(--accent)] hover:bg-[var(--bg)]/50 transition-all duration-300">
+              </GlowingEdgeCard>
+              <GlowingEdgeCard
+                edgeColor="#10b981"
+                className="p-3 sm:p-5 rounded-xl sm:rounded-2xl border border-[var(--border)] bg-[var(--bg)]/30 backdrop-blur-md hover:bg-[var(--bg)]/50 transition-all duration-300"
+              >
                 <div className="text-emerald-400 mb-2 sm:mb-3">
                   <Icon
                     icon="ph:palette-bold"
@@ -141,7 +148,7 @@ export default function Portfolio() {
                   Micro-interactions, responsive grids, and glassmorphic
                   aesthetics.
                 </p>
-              </div>
+              </GlowingEdgeCard>
             </div>
 
             <div className="flex flex-wrap items-center gap-4">

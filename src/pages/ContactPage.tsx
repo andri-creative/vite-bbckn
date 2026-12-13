@@ -2,6 +2,7 @@ import { Icon } from '@iconify/react'
 import { motion, AnimatePresence } from 'motion/react'
 import { useState } from 'react'
 import { SITE, SOCIAL_LINKS } from '../data/site'
+import { GlowingEdgeCard } from '../components/ui/GlowingEdge'
 
 const MY_EMAIL = SITE.email
 
@@ -50,8 +51,8 @@ function InputField({
                     fontWeight: 700,
                     letterSpacing: '0.1em',
                     textTransform: 'uppercase',
-                    color: focused ? 'var(--accent)' : 'var(--text)',
-                    opacity: focused ? 1 : 0.5,
+                    color: focused ? 'var(--accent)' : 'var(--text-h)',
+                    opacity: focused ? 1 : 0.85,
                     transition: 'all 0.2s ease',
                     paddingLeft: 2,
                 }}
@@ -63,7 +64,7 @@ function InputField({
                     className="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none flex z-10"
                     style={{
                         color: focused ? 'var(--accent)' : 'var(--text)',
-                        opacity: focused ? 1 : 0.4,
+                        opacity: focused ? 1 : 0.7,
                         transition: 'all 0.2s ease',
                     }}
                 >
@@ -103,8 +104,8 @@ function TextareaField({
                     fontWeight: 700,
                     letterSpacing: '0.1em',
                     textTransform: 'uppercase',
-                    color: focused ? 'var(--accent)' : 'var(--text)',
-                    opacity: focused ? 1 : 0.5,
+                    color: focused ? 'var(--accent)' : 'var(--text-h)',
+                    opacity: focused ? 1 : 0.85,
                     transition: 'all 0.2s ease',
                     paddingLeft: 2,
                 }}
@@ -116,7 +117,7 @@ function TextareaField({
                     className="absolute left-3.5 top-3 pointer-events-none flex z-10"
                     style={{
                         color: focused ? 'var(--accent)' : 'var(--text)',
-                        opacity: focused ? 1 : 0.4,
+                        opacity: focused ? 1 : 0.7,
                         transition: 'all 0.2s ease',
                     }}
                 >
@@ -144,6 +145,7 @@ function TextareaField({
 export default function ContactPage() {
     const [isSubmitting, setIsSubmitting] = useState(false)
     const [isSuccess, setIsSuccess] = useState(false)
+    const [showFallback, setShowFallback] = useState(false)
     const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -161,6 +163,8 @@ export default function ContactPage() {
             setIsSuccess(true)
             setForm({ name: '', email: '', subject: '', message: '' })
             setTimeout(() => setIsSuccess(false), 5000)
+            // Show fallback after 5s if user still on page (email client didn't open)
+            setTimeout(() => setShowFallback(true), 6000)
         }, 800)
     }
 
@@ -232,7 +236,8 @@ export default function ContactPage() {
                         className="flex flex-col gap-4"
                     >
                         {/* Info card */}
-                        <div
+                        <GlowingEdgeCard
+                            edgeColor="var(--accent)"
                             className="flex flex-col gap-5 p-7 rounded-[18px]"
                             style={{ border: '1px solid var(--border)', background: 'var(--accent-bg)' }}
                         >
@@ -240,7 +245,7 @@ export default function ContactPage() {
                                 <h2 className="text-base font-bold mb-1.5" style={{ color: 'var(--text-h)' }}>
                                     Contact Information
                                 </h2>
-                                <p className="text-[13px] leading-relaxed" style={{ color: 'var(--text)', opacity: 0.55 }}>
+                                <p className="text-[13px] leading-relaxed" style={{ color: 'var(--text)', opacity: 0.75 }}>
                                     Feel free to reach out through any of these channels.
                                 </p>
                             </div>
@@ -258,7 +263,7 @@ export default function ContactPage() {
                             <div className="flex flex-col gap-2.5">
                                 <span
                                     className="text-[11px] font-bold tracking-[0.1em] uppercase"
-                                    style={{ color: 'var(--text)', opacity: 0.4 }}
+                                    style={{ color: 'var(--text)', opacity: 0.65 }}
                                 >
                                     Follow Me
                                 </span>
@@ -283,7 +288,7 @@ export default function ContactPage() {
                                     ))}
                                 </div>
                             </div>
-                        </div>
+                        </GlowingEdgeCard>
 
                         {/* Availability badge */}
                         <div className="flex items-center gap-3 px-4 py-3.5 rounded-[14px]"
@@ -303,7 +308,7 @@ export default function ContactPage() {
                                 <div className="text-[13px] font-semibold leading-snug" style={{ color: 'var(--text-h)' }}>
                                     Available for projects
                                 </div>
-                                <div className="text-[11.5px] mt-0.5" style={{ color: 'var(--text)', opacity: 0.5 }}>
+                                <div className="text-[11.5px] mt-0.5" style={{ color: 'var(--text)', opacity: 0.7 }}>
                                     Open to freelance & collaborations
                                 </div>
                             </div>
@@ -316,7 +321,8 @@ export default function ContactPage() {
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.25, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                     >
-                        <div
+                        <GlowingEdgeCard
+                            edgeColor="var(--accent)"
                             className="relative rounded-[18px] overflow-hidden"
                             style={{
                                 padding: '32px',
@@ -354,7 +360,7 @@ export default function ContactPage() {
                                             <h3 className="text-xl font-extrabold mb-2" style={{ color: 'var(--text-h)' }}>
                                                 Email Client Opened!
                                             </h3>
-                                            <p className="text-[13.5px] leading-relaxed" style={{ color: 'var(--text)', opacity: 0.6 }}>
+                                            <p className="text-[13.5px] leading-relaxed" style={{ color: 'var(--text)', opacity: 0.8 }}>
                                                 Your message is ready to send from your email client.<br />
                                                 I'll get back to you within 24 hours. ✨
                                             </p>
@@ -368,7 +374,7 @@ export default function ContactPage() {
                                     <h2 className="text-[19px] font-bold mb-1" style={{ color: 'var(--text-h)' }}>
                                         Send a Message
                                     </h2>
-                                    <p className="text-[13px]" style={{ color: 'var(--text)', opacity: 0.45 }}>
+                                    <p className="text-[13px]" style={{ color: 'var(--text)', opacity: 0.7 }}>
                                         All fields are required.
                                     </p>
                                 </div>
@@ -417,11 +423,85 @@ export default function ContactPage() {
                                     )}
                                 </button>
 
-                                <p className="text-[11.5px] text-center" style={{ color: 'var(--text)', opacity: 0.35 }}>
+                                <p className="text-[11.5px] text-center" style={{ color: 'var(--text)', opacity: 0.6 }}>
                                     By submitting, your email client will open with the message pre-filled.
                                 </p>
+
+                                {/* Fallback if email client doesn't open */}
+                                <AnimatePresence>
+                                    {showFallback && (
+                                        <motion.div
+                                            initial={{ opacity: 0, height: 0 }}
+                                            animate={{ opacity: 1, height: 'auto' }}
+                                            exit={{ opacity: 0, height: 0 }}
+                                            transition={{ duration: 0.3 }}
+                                            className="overflow-hidden"
+                                        >
+                                            <div
+                                                className="rounded-xl p-4 flex flex-col gap-3"
+                                                style={{
+                                                    border: '1px solid var(--accent-border)',
+                                                    background: 'var(--accent-bg)',
+                                                }}
+                                            >
+                                                <div className="flex items-start gap-2.5">
+                                                    <Icon icon="ph:warning-circle-duotone" className="w-5 h-5 shrink-0 mt-0.5" style={{ color: 'var(--accent)' }} />
+                                                    <div>
+                                                        <p className="text-[13px] font-semibold" style={{ color: 'var(--text-h)' }}>
+                                                            Email didn't open?
+                                                        </p>
+                                                        <p className="text-[12px] mt-0.5 leading-relaxed" style={{ color: 'var(--text)', opacity: 0.8 }}>
+                                                            You can reach me directly through these alternatives:
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                                <div className="flex flex-wrap gap-2">
+                                                    <a
+                                                        href={`mailto:${MY_EMAIL}`}
+                                                        className="flex items-center gap-2 px-4 py-2.5 rounded-lg no-underline transition-all duration-200"
+                                                        style={{
+                                                            background: 'var(--bg)',
+                                                            border: '1px solid var(--border)',
+                                                            color: 'var(--text-h)',
+                                                            fontSize: '13px',
+                                                            fontWeight: 600,
+                                                        }}
+                                                    >
+                                                        <Icon icon="ph:envelope-duotone" className="w-4 h-4" style={{ color: 'var(--accent)' }} />
+                                                        Open Email
+                                                    </a>
+                                                    {SITE.whatsapp.url && (
+                                                        <a
+                                                            href={SITE.whatsapp.url}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                            className="flex items-center gap-2 px-4 py-2.5 rounded-lg no-underline transition-all duration-200"
+                                                            style={{
+                                                                background: 'rgba(34,197,94,0.1)',
+                                                                border: '1px solid rgba(34,197,94,0.3)',
+                                                                color: '#22c55e',
+                                                                fontSize: '13px',
+                                                                fontWeight: 600,
+                                                            }}
+                                                        >
+                                                            <Icon icon="ph:whatsapp-logo-duotone" className="w-4 h-4" />
+                                                            WhatsApp
+                                                        </a>
+                                                    )}
+                                                </div>
+                                                <button
+                                                    onClick={() => setShowFallback(false)}
+                                                    className="text-[11px] self-start cursor-pointer border-none bg-transparent"
+                                                    style={{ color: 'var(--text)', opacity: 0.5 }}
+                                                >
+                                                    Dismiss
+                                                </button>
+                                            </div>
+                                        </motion.div>
+                                    )}
+                                </AnimatePresence>
                             </form>
-                        </div>
+                        </GlowingEdgeCard>
                     </motion.div>
 
                 </div>

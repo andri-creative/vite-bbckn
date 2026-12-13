@@ -1,6 +1,7 @@
 import { Icon } from '@iconify/react'
 import { Link } from '@tanstack/react-router'
 import { useTools } from '../hooks/tools'
+import { GlowingEdgeCard } from './ui/GlowingEdge'
 import { motion, useMotionValue, useTransform } from 'motion/react'
 import { useRef, useEffect } from 'react'
 
@@ -49,10 +50,10 @@ export default function Skills() {
     console.log('ini data', fetchedSkills)
 
     return (
-        <section ref={sectionRef} className="relative bg-[var(--bg)] border-t border-[var(--border)] px-6 py-20 flex flex-col justify-center items-center z-10 overflow-hidden w-full min-h-screen">
+        <section ref={sectionRef} className="relative bg-[var(--bg)] border-t border-[var(--border)] px-4 sm:px-6 py-16 sm:py-20 flex flex-col justify-center items-center z-10 overflow-hidden w-full min-h-screen">
             <div className="absolute top-0 left-1/4 w-[300px] h-[300px] bg-cyan-500/5 rounded-full blur-[100px] pointer-events-none" />
 
-            <motion.div className="max-w-6xl w-full flex-1 flex flex-col justify-between relative z-10 py-10 sm:py-0" style={{ opacity, y }}>
+            <motion.div className="max-w-6xl w-full flex-1 flex flex-col justify-between relative z-10 py-6 sm:py-10" style={{ opacity, y }}>
                 {/* Header / Text */}
                 <div className="flex flex-col items-center text-center">
                     <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--accent-bg)] text-[var(--accent)] text-xs font-semibold tracking-wider uppercase mb-4 select-none">
@@ -68,20 +69,20 @@ export default function Skills() {
                 </div>
 
                 {/* Skill Cards */}
-                <div className="flex-1 flex flex-col justify-center my-12">
+                <div className="flex-1 flex flex-col justify-center my-6 sm:my-12">
                     {isLoading ? (
                         <div className="flex justify-center items-center py-20">
                             <Icon icon="ph:spinner-gap-bold" className="w-8 h-8 animate-spin text-[var(--accent)]" />
                         </div>
                     ) : (
                         <div
-                            className="grid grid-rows-2 sm:flex sm:flex-wrap grid-flow-col sm:justify-center gap-3 sm:gap-4 max-w-4xl mx-auto overflow-x-auto sm:overflow-visible pb-4 sm:pb-0 snap-x"
-                            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+                            className="flex flex-wrap justify-center gap-2.5 sm:gap-4 max-w-4xl mx-auto pb-4 sm:pb-0"
                         >
                             {activeSkills.map(({ icon, label, color }: any, idx: number) => (
-                                <div
+                                <GlowingEdgeCard
                                     key={label + idx}
-                                    className="snap-start shrink-0 group flex items-center gap-2 sm:gap-3 px-4 py-2 sm:px-6 sm:py-3 rounded-full border border-[var(--border)] bg-[var(--bg)]/40 backdrop-blur-md hover:border-[var(--accent)] hover:bg-[var(--accent-bg)] hover:-translate-y-1 transition-all duration-300 cursor-default select-none shadow-sm"
+                                    edgeColor={color}
+                                    className="snap-start shrink-0 group flex items-center gap-2 sm:gap-3 px-4 py-2 sm:px-6 sm:py-3 rounded-full border border-[var(--border)] bg-[var(--bg)]/40 backdrop-blur-md hover:bg-[var(--accent-bg)] hover:-translate-y-1 transition-all duration-300 cursor-default select-none shadow-sm"
                                     style={{ '--skill-color': color } as React.CSSProperties}
                                 >
                                     <div className="w-5 h-5 sm:w-6 sm:h-6 flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
@@ -90,7 +91,7 @@ export default function Skills() {
                                     <span className="text-xs sm:text-sm font-medium tracking-wide text-[var(--text)] group-hover:text-[var(--text-h)] transition-colors duration-200 whitespace-nowrap">
                                         {label}
                                     </span>
-                                </div>
+                                </GlowingEdgeCard>
                             ))}
                         </div>
                     )}

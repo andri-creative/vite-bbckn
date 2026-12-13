@@ -105,7 +105,7 @@ export default function MainLayout() {
             <FloatingRating submitVote={submitVote} averageRating={averageRating} ratings={ratings} />
 
             {/* Bottom nav spacer so content doesn't hide behind it on mobile */}
-            <div className="md:hidden" style={{ height: 72 }} />
+            <div className="md:hidden" style={{ height: 64 }} />
 
             <style>{`
                 .legal-link:hover {

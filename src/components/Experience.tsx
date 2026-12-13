@@ -4,6 +4,7 @@ import { motion, useMotionValue, useTransform } from 'motion/react'
 import { useRef, useEffect, useMemo } from 'react'
 import { useExperience, toExperienceMilestones } from '../hooks/useExperience'
 import QuantumJourneyTimeline from './ui/QuantumJourneyTimeline'
+import { GlowingEdgeCard } from './ui/GlowingEdge'
 
 function useSectionProgress(ref: React.RefObject<HTMLElement | null>) {
     const progress = useMotionValue(0)
@@ -64,7 +65,10 @@ export default function Experience() {
                 <QuantumJourneyTimeline
                     items={timelineItems}
                     renderCard={(exp) => (
-                        <div className="group p-5 sm:p-6 rounded-2xl border border-[var(--border)] bg-[var(--bg)]/45 backdrop-blur-md hover:border-[var(--accent-gold)]/50 hover:bg-[var(--accent-bg)]/25 hover:-translate-y-1 transition-all duration-300 shadow-sm">
+                        <GlowingEdgeCard
+                            edgeColor="var(--accent-gold)"
+                            className="group p-5 sm:p-6 rounded-2xl border border-[var(--border)] bg-[var(--bg)]/45 backdrop-blur-md hover:bg-[var(--accent-bg)]/25 hover:-translate-y-1 transition-all duration-300 shadow-sm"
+                        >
                             <div className="flex items-start justify-between gap-2 mb-2">
                                 <div>
                                     <h3 className="font-bold text-[var(--text-h)] text-base leading-tight">{exp.position}</h3>
@@ -86,7 +90,7 @@ export default function Experience() {
                                     </span>
                                 ))}
                             </div>
-                        </div>
+                        </GlowingEdgeCard>
                     )}
                 />
 

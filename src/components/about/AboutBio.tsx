@@ -4,6 +4,7 @@ import { Icon } from '@iconify/react'
 import { motion, useTransform } from 'motion/react'
 import { useSectionProgress } from '../../hooks/useSectionProgress'
 import AutoSlider from '../ui/AutoSlider'
+import { GlowingEdgeCard } from '../ui/GlowingEdge'
 import { useBio } from '../../hooks/useBio'
 import profileImg from '../../assets/andri_profile.png'
 
@@ -202,15 +203,16 @@ export default function AboutBio() {
                         className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 w-full"
                     >
                         {BIO_STATS.map((stat: BioStat) => (
-                            <div
+                            <GlowingEdgeCard
                                 key={stat._id || stat.label}
-                                className="group rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-6 flex flex-col gap-1 hover:border-[var(--accent)]/40 hover:bg-[var(--accent-bg)] transition-all duration-300"
+                                edgeColor="var(--accent)"
+                                className="group rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-6 flex flex-col gap-1 hover:bg-[var(--accent-bg)] transition-all duration-300"
                             >
                                 <span className="text-3xl sm:text-4xl font-extrabold text-[var(--text-h)] group-hover:text-[var(--accent)] transition-colors duration-300">
                                     {stat.value}
                                 </span>
                                 <span className="text-xs sm:text-sm text-[var(--text)] opacity-50 font-medium tracking-wide">{stat.label}</span>
-                            </div>
+                            </GlowingEdgeCard>
                         ))}
                     </motion.div>
                 )}
@@ -236,7 +238,11 @@ export default function AboutBio() {
                         {EDUCATION.length > 0 ? (
                             <AutoSlider interval={5000} showArrows={false}>
                                 {EDUCATION.map((edu: Education, i: number) => (
-                                    <div key={i} className="h-full rounded-2xl border border-[var(--border)] bg-[var(--bg)] overflow-hidden hover:border-[var(--accent)]/40 transition-colors duration-300">
+                                    <GlowingEdgeCard
+                                        key={i}
+                                        edgeColor="var(--accent)"
+                                        className="h-full rounded-2xl border border-[var(--border)] bg-[var(--bg)] overflow-hidden transition-colors duration-300"
+                                    >
                                         <div className="h-1 w-full bg-gradient-to-r from-[var(--accent)] to-violet-500" />
                                         <div className="p-6 flex flex-col gap-5">
                                             <div className="flex items-start gap-4">
@@ -276,7 +282,7 @@ export default function AboutBio() {
                                                 </div>
                                             )}
                                         </div>
-                                    </div>
+                                    </GlowingEdgeCard>
                                 ))}
                             </AutoSlider>
                         ) : (
@@ -304,7 +310,11 @@ export default function AboutBio() {
                         {PUBLICATIONS.length > 0 ? (
                             <AutoSlider interval={4500} showArrows={false}>
                                 {PUBLICATIONS.map((pub: Publication, i: number) => (
-                                    <div key={i} className="h-full rounded-2xl border border-[var(--border)] bg-[var(--bg)] overflow-hidden hover:border-emerald-500/40 transition-colors duration-300">
+                                    <GlowingEdgeCard
+                                        key={i}
+                                        edgeColor="#10b981"
+                                        className="h-full rounded-2xl border border-[var(--border)] bg-[var(--bg)] overflow-hidden transition-colors duration-300"
+                                    >
                                         <div className="h-1 w-full bg-gradient-to-r from-emerald-500 to-cyan-500" />
                                         <div className="p-6 flex flex-col gap-4">
                                             <div className="flex items-center justify-between">
@@ -344,7 +354,7 @@ export default function AboutBio() {
                                                 Read Full Paper
                                             </a>
                                         </div>
-                                    </div>
+                                    </GlowingEdgeCard>
                                 ))}
                             </AutoSlider>
                         ) : (
